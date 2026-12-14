@@ -1,22 +1,14 @@
 import Link from "next/link";
+import { BrandGlyph } from "@/components/BrandGlyph";
 import { site } from "@/content/site";
 import { otherLang, t, type Lang } from "@/lib/i18n";
 
+/**
+ * The header mark. Re-exported from BrandGlyph so the nav, the favicon and the
+ * Apple icon are the same drawing.
+ */
 export function Mark({ className = "" }: { className?: string }) {
-  // Two offset tracks converging on a shared tick: concurrency, reconciled.
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" className={className} fill="none">
-      <circle cx="12" cy="12" r="10.25" stroke="currentColor" strokeWidth="1.5" opacity="0.28" />
-      <path
-        d="M4 9.2h5.4l2.1 5.6 2.1-5.6H20"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <circle cx="12" cy="14.8" r="1.6" fill="currentColor" />
-    </svg>
-  );
+  return <BrandGlyph className={className} />;
 }
 
 function LangToggle({ lang, path }: { lang: Lang; path: string }) {

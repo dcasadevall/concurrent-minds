@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Concurrent Minds">
+  <circle cx="16" cy="16" r="16" fill="#2f5fd8"/>
+  <path d="M6 11h9" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".42"/>
+  <path d="M17 21h9" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".42"/>
+  <circle cx="19" cy="11" r="4" fill="#fff"/>
+  <circle cx="13" cy="21" r="4" fill="#fff"/>
+</svg>

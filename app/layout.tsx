@@ -21,11 +21,23 @@ export const metadata: Metadata = {
     description: t.siteDescription[defaultLang],
     url: site.url,
   },
+  appleWebApp: {
+    title: site.name,
+    statusBarStyle: "black-translucent",
+  },
   twitter: {
     card: "summary_large_image",
     title: t.siteTitle[defaultLang],
     description: t.siteDescription[defaultLang],
   },
+};
+
+export const viewport = {
+  // Matches the mobile browser chrome to the page background in each theme.
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fbfbfa" },
+    { media: "(prefers-color-scheme: dark)", color: "#0c0d10" },
+  ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
