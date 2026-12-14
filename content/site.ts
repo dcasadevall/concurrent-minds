@@ -3,7 +3,7 @@ import type { Lang } from "@/lib/i18n";
 export const site = {
   name: "Concurrent Minds",
   legalName: "Concurrent Systems AI",
-  person: "Daniel Casadevall Pino",
+  person: "Daniel Casadevall",
   location: { en: "Barcelona", es: "Barcelona" } as Record<Lang, string>,
   email: "hello@concurrent-minds.dev",
   url: "https://concurrent-minds.dev",
