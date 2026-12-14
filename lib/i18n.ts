@@ -88,9 +88,10 @@ export const t = {
 
   // ── Demos ───────────────────────────────────────────────────────────────
   demosTitle: { en: "Demos", es: "Demos" } satisfies Dict,
+  // Not rendered on the page — used only as the meta description and OG text.
   demosIntro: {
-    en: "Things you can run, not screenshots of things I once ran. Each one is open source under my own name, with the measured numbers next to it.",
-    es: "Cosas que puedes ejecutar, no capturas de cosas que ejecuté una vez. Cada una es código abierto bajo mi nombre, con sus números medidos al lado.",
+    en: "Open-source demos you can run: real-time replication, interest management and binary protocols, with the measured numbers.",
+    es: "Demos de código abierto que puedes ejecutar: replicación en tiempo real, gestión de interés y protocolos binarios, con sus números medidos.",
   } satisfies Dict,
   demosMore: {
     en: "More open source",

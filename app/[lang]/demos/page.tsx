@@ -75,13 +75,10 @@ export default async function DemosPage({
           <h1 className="mt-3 text-balance text-[30px] font-semibold tracking-tight sm:text-[40px]">
             {t.demosTitle[lang]}
           </h1>
-          <p className="mt-4 text-[16px] leading-relaxed text-fg-muted">
-            {t.demosIntro[lang]}
-          </p>
         </div>
 
         {/* Featured: a real snapshot, the numbers, and the links. */}
-        <div className="mt-14 space-y-12">
+        <div className="mt-10 space-y-12">
           {featured.map((demo) => (
             <article
               key={demo.slug}

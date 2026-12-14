@@ -24,13 +24,13 @@ export const demos: Demo[] = [
       es: "swarm — cientos de miles simuladas, decenas en la red",
     },
     summary: {
-      en: "A Go server simulating a quarter of a million entities at a fixed 30 Hz tick. Every client receives only the few dozen it can actually see: a spatial grid decides who is relevant, positions are quantised to 16 bits, and only changed fields go on the wire. Fly the camera through a live slice of the world and watch the numbers move. The hosted demo runs on one shared core; the same code does a million entities in 1.04 ms on a laptop.",
-      es: "Un servidor en Go que simula un cuarto de millón de entidades a tick fijo de 30 Hz. Cada cliente recibe solo las pocas decenas que de verdad puede ver: una rejilla espacial decide quién es relevante, las posiciones se cuantizan a 16 bits y solo viajan los campos que cambian. Mueve la cámara por una porción viva del mundo y mira cómo cambian los números. La demo alojada corre en un solo núcleo compartido; el mismo código hace un millón de entidades en 1,04 ms en un portátil.",
+      en: "A Go server simulating tens of thousands of entities at a fixed 30 Hz tick. Every client receives only the couple of hundred it can actually see: a spatial grid decides who is relevant, positions are quantised to 16 bits, and only changed fields go on the wire. Fly the camera through a live slice of the world and watch the numbers move. The hosted demo runs on a single shared core; the same code steps a million entities in 1.04 ms on a 16-core laptop.",
+      es: "Un servidor en Go que simula decenas de miles de entidades a tick fijo de 30 Hz. Cada cliente recibe solo el par de cientos que de verdad puede ver: una rejilla espacial decide quién es relevante, las posiciones se cuantizan a 16 bits y solo viajan los campos que cambian. Mueve la cámara por una porción viva del mundo y mira cómo cambian los números. La demo alojada corre en un único núcleo compartido; el mismo código procesa un millón de entidades en 1,04 ms en un portátil de 16 núcleos.",
     },
     image: "/demos/swarm.jpg",
     imageAlt: {
-      en: "The swarm demo: coloured entities trailing across a dark field, with a stats panel reading one million simulated and 215 in view",
-      es: "La demo swarm: entidades de colores dejando estela sobre un fondo oscuro, con un panel que indica un millón simuladas y 215 a la vista",
+      en: "The swarm demo: coloured entities trailing across a dark field, with a stats panel reading 40,000 simulated and 217 in view",
+      es: "La demo swarm: entidades de colores dejando estela sobre un fondo oscuro, con un panel que indica 40.000 simuladas y 217 a la vista",
     },
     play: "https://swarm-demo.fly.dev/",
     source: "https://github.com/dcasadevall/swarm",
@@ -38,10 +38,10 @@ export const demos: Demo[] = [
     // Measured on the hosted machine (shared-cpu-1x), not on a laptop: the
     // page must agree with what a visitor actually sees in the HUD.
     facts: [
-      { en: "250,000 entities simulated", es: "250.000 entidades simuladas" },
-      { en: "~56 sent to each client", es: "~56 enviadas a cada cliente" },
-      { en: "~18 KB/s per client", es: "~18 KB/s por cliente" },
-      { en: "36 % of the 33 ms tick budget", es: "36 % del presupuesto de 33 ms" },
+      { en: "40,000 entities simulated", es: "40.000 entidades simuladas" },
+      { en: "~217 sent to each client", es: "~217 enviadas a cada cliente" },
+      { en: "~66 KB/s per client", es: "~66 KB/s por cliente" },
+      { en: "6 % of the 33 ms tick budget", es: "6 % del presupuesto de 33 ms" },
     ],
   },
   {
