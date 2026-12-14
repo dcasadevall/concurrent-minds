@@ -112,6 +112,10 @@ export const components: ComponentEntry[] = [
         label: { en: "Source code", es: "Código fuente" },
         href: "https://github.com/dcasadevall/multiplayer-prototype",
       },
+      {
+        label: { en: "swarm — at 1M entities", es: "swarm — con 1M de entidades" },
+        href: "https://github.com/dcasadevall/swarm",
+      },
     ],
     diagram: "replication",
   },

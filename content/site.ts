@@ -48,6 +48,19 @@ export const proof: ProofItem[] = [
     cta: { en: "Read the code", es: "Ver el código" },
   },
   {
+    featured: true,
+    title: {
+      en: "swarm — a million entities, a few hundred on the wire",
+      es: "swarm — un millón de entidades, unos cientos en la red",
+    },
+    body: {
+      en: "A Go server simulating 1,000,000 entities at 30 Hz. Each client receives only what it can see: interest management, 16-bit quantisation and delta encoding keep it to ~66 KB/s at a 1:4,651 ratio. Benchmarks and tests included; the hot paths allocate nothing.",
+      es: "Un servidor en Go que simula 1.000.000 de entidades a 30 Hz. Cada cliente recibe solo lo que puede ver: gestión de interés, cuantización de 16 bits y codificación por deltas lo dejan en ~66 KB/s con una ratio de 1:4.651. Con benchmarks y tests; las rutas críticas no asignan memoria.",
+    },
+    href: "https://github.com/dcasadevall/swarm",
+    cta: { en: "Read the code", es: "Ver el código" },
+  },
+  {
     title: { en: "Portfolio and résumé", es: "Portfolio y currículum" },
     body: {
       en: "Fifteen years of real-time and multiplayer work, with write-ups of the systems behind it.",
