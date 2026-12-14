@@ -29,7 +29,6 @@ export const t = {
 
   // ── Nav ─────────────────────────────────────────────────────────────────
   navComponents: { en: "Components", es: "Componentes" } satisfies Dict,
-  navProof: { en: "Proof", es: "Evidencia" } satisfies Dict,
   navDemos: { en: "Demos", es: "Demos" } satisfies Dict,
   navTrack: { en: "Experience", es: "Experiencia" } satisfies Dict,
   navContact: { en: "Contact", es: "Contacto" } satisfies Dict,
@@ -67,17 +66,10 @@ export const t = {
   // ── Component detail ────────────────────────────────────────────────────
   theProblem: { en: "The problem", es: "El problema" } satisfies Dict,
   theDesign: { en: "The design", es: "El diseño" } satisfies Dict,
-  theEvidence: { en: "Evidence", es: "Evidencia" } satisfies Dict,
+  theEvidence: { en: "Where to look", es: "Dónde mirar" } satisfies Dict,
   componentLabel: { en: "Component", es: "Componente" } satisfies Dict,
   prev: { en: "Previous", es: "Anterior" } satisfies Dict,
   next: { en: "Next", es: "Siguiente" } satisfies Dict,
-
-  // ── Proof ───────────────────────────────────────────────────────────────
-  proofTitle: { en: "Proof you can click", es: "Evidencia que puedes comprobar" } satisfies Dict,
-  proofIntro: {
-    en: "Everything below is public and verifiable today.",
-    es: "Todo lo que sigue es público y verificable hoy.",
-  } satisfies Dict,
 
   // ── Track record ────────────────────────────────────────────────────────
   trackTitle: { en: "What I bring", es: "Lo que aporto" } satisfies Dict,

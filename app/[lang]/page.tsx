@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Footer, Header, Mark } from "@/components/Chrome";
+import { Footer, Header } from "@/components/Chrome";
 import { components } from "@/content/components";
-import { credentials, proof, site } from "@/content/site";
+import { credentials, site } from "@/content/site";
 import { isLang, langs, t, type Lang } from "@/lib/i18n";
 
 export function generateStaticParams() {
@@ -79,8 +79,6 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
 
   const realtime = components.filter((c) => c.group === "realtime");
   const ai = components.filter((c) => c.group === "ai");
-  const featured = proof.filter((p) => p.featured);
-  const rest = proof.filter((p) => !p.featured);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -201,68 +199,11 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
           </div>
         </section>
 
-        {/* ── Proof ──────────────────────────────────────────────────────── */}
-        <section className="border-y border-line bg-bg-elevated">
-          <div className="mx-auto max-w-5xl px-6 py-20 sm:py-24">
-            <SectionHeading
-              id="proof"
-              eyebrow="02"
-              title={t.proofTitle[lang]}
-              intro={t.proofIntro[lang]}
-            />
-
-            <div className="mt-12 grid gap-4 sm:grid-cols-2">
-              {featured.map((p) => (
-                <a
-                  key={p.href}
-                  href={p.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group flex flex-col rounded-xl border border-line bg-bg p-6 transition-colors hover:border-accent"
-                >
-                  <Mark className="h-5 w-5 text-accent" />
-                  <h3 className="mt-4 text-balance text-[16.5px] font-semibold leading-snug tracking-tight">
-                    {p.title[lang]}
-                  </h3>
-                  <p className="mt-2.5 flex-1 text-[14px] leading-relaxed text-fg-muted">
-                    {p.body[lang]}
-                  </p>
-                  <span className="mt-5 inline-flex items-center gap-1.5 text-[13px] font-medium text-accent">
-                    {p.cta[lang]}
-                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-                  </span>
-                </a>
-              ))}
-            </div>
-
-            <ul className="mt-4 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2">
-              {rest.map((p) => (
-                <li key={p.href} className="bg-bg">
-                  <a
-                    href={p.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="group flex h-full flex-col p-5 transition-colors hover:bg-accent-soft"
-                  >
-                    <span className="flex items-center gap-2 text-[14.5px] font-medium tracking-tight">
-                      {p.title[lang]}
-                      <ArrowRight className="h-3.5 w-3.5 text-fg-faint transition-transform group-hover:translate-x-0.5 group-hover:text-accent" />
-                    </span>
-                    <span className="mt-1.5 text-[13.5px] leading-relaxed text-fg-muted">
-                      {p.body[lang]}
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
         {/* ── Track record ───────────────────────────────────────────────── */}
         <section className="mx-auto max-w-5xl px-6 py-20 sm:py-24">
           <SectionHeading
             id="track"
-            eyebrow="03"
+            eyebrow="02"
             title={t.trackTitle[lang]}
             intro={t.trackIntro[lang]}
           />
@@ -285,7 +226,7 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
         <section id="contact" className="border-t border-line bg-bg-elevated">
           <div className="mx-auto max-w-5xl px-6 py-20 sm:py-24">
             <div className="max-w-2xl">
-              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">04</p>
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">03</p>
               <h2 className="mt-3 text-balance text-[26px] font-semibold tracking-tight sm:text-[32px]">
                 {t.contactTitle[lang]}
               </h2>

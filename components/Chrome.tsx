@@ -17,7 +17,6 @@ export function Header({ lang, path = "" }: { lang: Lang; path?: string }) {
   const nav = [
     { href: `/${lang}#components`, label: t.navComponents[lang] },
     { href: `/${lang}/demos`, label: t.navDemos[lang] },
-    { href: `/${lang}#proof`, label: t.navProof[lang] },
     { href: `/${lang}#track`, label: t.navTrack[lang] },
   ];
 
@@ -77,6 +76,14 @@ export function Footer({ lang }: { lang: Lang }) {
             className="transition-colors hover:text-fg"
           >
             GitHub
+          </a>
+          <a
+            href={site.portfolio}
+            target="_blank"
+            rel="noreferrer"
+            className="transition-colors hover:text-fg"
+          >
+            {lang === "es" ? "Portfolio" : "Portfolio"}
           </a>
         </div>
       </div>
