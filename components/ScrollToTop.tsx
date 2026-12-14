@@ -23,7 +23,14 @@ export function ScrollToTop() {
   useEffect(() => {
     // A hash means the reader asked for a specific section: leave it alone.
     if (window.location.hash) return;
-    window.scrollTo(0, 0);
+
+    // `behavior: "instant"` is the whole point. globals.css sets
+    // `html { scroll-behavior: smooth }` for in-page anchor links, and a bare
+    // scrollTo(0, 0) inherits it — so arriving on a new route animated a long
+    // glide up from the previous page's offset. That looked exactly like the
+    // page scrolling itself down. Anchors keep their smooth scroll; only this
+    // reset is instant.
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }, [pathname]);
 
   return null;
