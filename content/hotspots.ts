@@ -3,11 +3,11 @@ import type { Lang } from "@/lib/i18n";
 /**
  * Pre-baked output of the hotspot pipeline.
  *
- * Every number here came from a real run against Grounding DINO, Grounded SAM
- * and an inpainting model — see github.com/dcasadevall/hotspot. Nothing is
- * hand-placed: the bounds are the tight box around the mask the segmenter
- * actually returned, and the glow layers are what the inpainter actually
- * painted.
+ * Every number here came from a real run against Grounding DINO and Grounded
+ * SAM — see github.com/dcasadevall/hotspot. Nothing is hand-placed: the bounds
+ * are the tight box around the mask the segmenter actually returned, and each
+ * glow layer is that mask applied to the original pixels (object lifted,
+ * surroundings dimmed) rather than anything a generative model invented.
  *
  * Shipping the output rather than calling the models live keeps the page free
  * to visit and impossible to run up a bill on, while the pipeline that made it
@@ -20,7 +20,7 @@ export type HotspotRegion = {
   target: Record<Lang, string>;
   /** Shown when the reader clicks. */
   explainer: Record<Lang, string>;
-  /** The glow layer: the scene with only this object repainted. */
+  /** The scene with this object lifted and everything else dimmed. */
   glow: string;
   /** Tight box around the mask, in source-image pixels. */
   bounds: { x: number; y: number; width: number; height: number };
@@ -45,8 +45,8 @@ export const hotspotScenes: HotspotScene[] = [
     slug: "astrolabe",
     title: { en: "Navigation", es: "Navegación" },
     passage: {
-      en: "The astrolabe let a navigator measure the angle between the horizon and a star, and from that angle work out latitude. A nautical chart spread across the table recorded the coast as it was then believed to be.",
-      es: "El astrolabio permitía a un navegante medir el ángulo entre el horizonte y una estrella, y a partir de ese ángulo deducir la latitud. Una carta náutica extendida sobre la mesa registraba la costa tal como se creía entonces que era.",
+      en: "The astrolabe let a navigator measure the angle between the horizon and a star, and from that angle work out latitude.",
+      es: "El astrolabio permitía a un navegante medir el ángulo entre el horizonte y una estrella, y a partir de ese ángulo deducir la latitud.",
     },
     image: "/demos/hotspot/astrolabe.jpg",
     imageWidth: 1024,
@@ -64,18 +64,6 @@ export const hotspotScenes: HotspotScene[] = [
         detectionScore: 0.772,
         coverage: 0.1106,
       },
-      {
-        id: "nautical-chart",
-        target: { en: "nautical chart", es: "carta náutica" },
-        explainer: {
-          en: "A map of the coastline and the waters around it, recording what sailors believed to be there — accurate where they had been, speculative where they had not.",
-          es: "Un mapa de la costa y de las aguas que la rodean, que recoge lo que los marinos creían encontrar: exacto donde habían estado, especulativo donde no.",
-        },
-        glow: "/demos/hotspot/astrolabe-1-nautical-chart-glow.jpg",
-        bounds: { x: 88, y: 230, width: 799, height: 478 },
-        detectionScore: 0.541,
-        coverage: 0.1857,
-      },
     ],
   },
   {
@@ -88,10 +76,10 @@ export const hotspotScenes: HotspotScene[] = [
     image: "/demos/hotspot/microscope.jpg",
     imageWidth: 1024,
     imageHeight: 768,
-    // "slide" is omitted deliberately: the segmenter returned the whole
-    // instrument for it, identical to the microscope's own mask, so showing it
-    // would be two overlapping hotspots for one object. The run is in the
-    // repository with that result intact.
+    // Only two regions here, and that is the pipeline's doing rather than a
+    // curation choice: "lenses" and "specimen" both came back containing 100%
+    // of the microscope, so the duplicate_region gate dropped them. The
+    // rejections are in the repository's manifest.
     regions: [
       {
         id: "compound-microscope",
