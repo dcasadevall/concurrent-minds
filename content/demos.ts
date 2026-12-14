@@ -66,9 +66,7 @@ export const demos: Demo[] = [
       en: "The multiplayer prototype running in a browser: capsule players on a grid floor with health bars and a projectile in flight",
       es: "El prototipo multijugador en un navegador: jugadores cápsula sobre un suelo de rejilla con barras de vida y un proyectil en vuelo",
     },
-    // Static Unity build under public/. Next.js does not serve a directory index,
-    // so the file is named explicitly; vercel.json sets the gzip headers it needs.
-    play: "/play/multiplayer-prototype/index.html",
+    play: "https://play.unity.com/en/games/c6bef702-ce4b-4eb2-847a-cd47b182e7d6/ecs-multiplayer-prototype",
     source: "https://github.com/dcasadevall/multiplayer-prototype",
     stack: ["C#", ".NET 8", "Unity", "LiteNetLib"],
     facts: [
