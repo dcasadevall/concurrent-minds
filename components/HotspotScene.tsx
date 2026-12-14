@@ -36,14 +36,23 @@ export function HotspotSceneView({
   return (
     <div>
       <div className="relative overflow-hidden rounded-xl border border-line bg-bg">
-        <div className="relative aspect-[4/3] w-full">
+        {/* The intrinsic-size img sets the height; the stacked layers are
+            absolutely positioned against it. Using aspect-ratio on an empty
+            box instead looked right in Chrome and stretched in Safari: these
+            panels are grid items, grid items stretch to the tallest row, and
+            Safari resolves aspect-ratio against that imposed height rather
+            than from the width. Letting a real image define the box removes
+            the ambiguity entirely. */}
+        <div className="relative w-full">
           {/* eslint-disable-next-line @next/next/no-img-element -- plain img:
               the glow layers must stack pixel-aligned with the base, and
               next/image's wrapper makes that fight the layout for no gain. */}
           <img
             src={scene.image}
             alt={scene.passage[lang]}
-            className="absolute inset-0 h-full w-full object-cover"
+            width={scene.imageWidth}
+            height={scene.imageHeight}
+            className="block h-auto w-full"
           />
 
           {scene.regions.map((region) => (
@@ -57,7 +66,7 @@ export function HotspotSceneView({
               // outright, and at 100% the highlight reads as a different
               // picture rather than the same object lit up. ~55% keeps the
               // original underneath while the glow still reads clearly.
-              className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${
+              className={`absolute inset-0 h-full w-full transition-opacity duration-300 ${
                 active === region.id ? "opacity-[0.55]" : "opacity-0"
               }`}
             />

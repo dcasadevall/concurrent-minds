@@ -94,7 +94,7 @@ export default async function DemosPage({
             </p>
           </div>
 
-          <div className="mt-8 grid gap-8 lg:grid-cols-2">
+          <div className="mt-8 grid items-start gap-8 lg:grid-cols-2">
             {hotspotScenes.map((scene) => (
               <div key={scene.slug}>
                 <p className="mb-3 text-[13.5px] leading-relaxed text-fg-muted">
