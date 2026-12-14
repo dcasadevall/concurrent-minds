@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Footer, Header } from "@/components/Chrome";
+import { DemoPreview } from "@/components/DemoPreview";
 import { demos } from "@/content/demos";
 import { site } from "@/content/site";
 import { isLang, langs, t, type Lang } from "@/lib/i18n";
@@ -84,16 +85,26 @@ export default async function DemosPage({
               key={demo.slug}
               className="overflow-hidden rounded-xl border border-line bg-bg-elevated"
             >
-              <div className="relative aspect-[16/10] w-full bg-bg">
-                <Image
-                  src={demo.image}
+              {demo.video ? (
+                <DemoPreview
+                  mp4={demo.video.mp4}
+                  webm={demo.video.webm}
+                  poster={demo.image}
                   alt={demo.imageAlt[lang]}
-                  fill
-                  sizes="(max-width: 880px) 100vw, 880px"
-                  className="object-contain"
                   priority={demo.slug === "swarm"}
                 />
-              </div>
+              ) : (
+                <div className="relative aspect-[16/10] w-full bg-bg">
+                  <Image
+                    src={demo.image}
+                    alt={demo.imageAlt[lang]}
+                    fill
+                    sizes="(max-width: 880px) 100vw, 880px"
+                    className="object-contain"
+                    priority={demo.slug === "swarm"}
+                  />
+                </div>
+              )}
 
               <div className="p-6 sm:p-7">
                 <div className="flex flex-wrap items-center gap-2">

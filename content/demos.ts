@@ -4,8 +4,10 @@ export type Demo = {
   slug: string;
   title: Record<Lang, string>;
   summary: Record<Lang, string>;
-  /** Snapshot in public/demos. Real captures only — never a mock-up. */
+  /** Poster frame in public/demos. Real captures only — never a mock-up. */
   image: string;
+  /** Silent looping preview, same basename as the poster. Optional. */
+  video?: { mp4: string; webm: string };
   imageAlt: Record<Lang, string>;
   /** Playable link. Absent when there is nothing to run in a browser. */
   play?: string;
@@ -24,13 +26,14 @@ export const demos: Demo[] = [
       es: "swarm — cientos de miles simuladas, decenas en la red",
     },
     summary: {
-      en: "A Go server simulating tens of thousands of entities at a fixed 30 Hz tick. Every client receives only the couple of hundred it can actually see: a spatial grid decides who is relevant, positions are quantised to 16 bits, and only changed fields go on the wire. Fly the camera through a live slice of the world and watch the numbers move. The hosted demo runs on a single shared core; the same code steps a million entities in 1.04 ms on a 16-core laptop.",
-      es: "Un servidor en Go que simula decenas de miles de entidades a tick fijo de 30 Hz. Cada cliente recibe solo el par de cientos que de verdad puede ver: una rejilla espacial decide quién es relevante, las posiciones se cuantizan a 16 bits y solo viajan los campos que cambian. Mueve la cámara por una porción viva del mundo y mira cómo cambian los números. La demo alojada corre en un único núcleo compartido; el mismo código procesa un millón de entidades en 1,04 ms en un portátil de 16 núcleos.",
+      en: "A Go server simulating tens of thousands of entities at a fixed 30 Hz tick. Every client receives only the couple of hundred it can actually see: a spatial grid decides who is relevant, positions are quantised to 16 bits, and only changed fields go on the wire. Fly the camera through a live slice of the world and watch the numbers move. The clip above is a laptop run at the full million; the hosted demo runs 40,000 on a single shared core, and its HUD always reports what it is really doing.",
+      es: "Un servidor en Go que simula decenas de miles de entidades a tick fijo de 30 Hz. Cada cliente recibe solo el par de cientos que de verdad puede ver: una rejilla espacial decide quién es relevante, las posiciones se cuantizan a 16 bits y solo viajan los campos que cambian. Mueve la cámara por una porción viva del mundo y mira cómo cambian los números. El clip de arriba es una grabación en portátil con el millón completo; la demo alojada corre 40.000 en un único núcleo compartido, y su panel siempre indica lo que está haciendo de verdad.",
     },
     image: "/demos/swarm.jpg",
+    video: { mp4: "/demos/swarm.mp4", webm: "/demos/swarm.webm" },
     imageAlt: {
-      en: "The swarm demo: coloured entities trailing across a dark field, with a stats panel reading 40,000 simulated and 217 in view",
-      es: "La demo swarm: entidades de colores dejando estela sobre un fondo oscuro, con un panel que indica 40.000 simuladas y 217 a la vista",
+      en: "swarm recorded on a laptop at the full million: entities trailing across a dark field, the stats panel reading 1,000,000 simulated, 225 in view, 70 KB/s",
+      es: "swarm grabado en un portátil con el millón completo: entidades dejando estela sobre un fondo oscuro, con el panel indicando 1.000.000 simuladas, 225 a la vista, 70 KB/s",
     },
     play: "https://swarm-demo.fly.dev/",
     source: "https://github.com/dcasadevall/swarm",
@@ -55,6 +58,10 @@ export const demos: Demo[] = [
       es: "Un servidor .NET autoritativo y un cliente Unity que comparten una misma simulación a tick fijo. El cliente predice su propia entrada de inmediato y reconcilia cuando el servidor discrepa; los demás jugadores se interpolan entre snapshots. La versión de navegador habla WebSocket con el mismo servidor al que los clientes de escritorio llegan por UDP.",
     },
     image: "/demos/multiplayer-prototype.jpg",
+    video: {
+      mp4: "/demos/multiplayer-prototype.mp4",
+      webm: "/demos/multiplayer-prototype.webm",
+    },
     imageAlt: {
       en: "The multiplayer prototype running in a browser: capsule players on a grid floor with health bars and a projectile in flight",
       es: "El prototipo multijugador en un navegador: jugadores cápsula sobre un suelo de rejilla con barras de vida y un proyectil en vuelo",
