@@ -80,6 +80,50 @@ export default async function DemosPage({
           </h1>
         </div>
 
+        {/* The AI half: a scene you can actually touch. */}
+        <section className="mt-12">
+          <div className="max-w-2xl">
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
+              {t.hotspotTitle[lang]}
+            </p>
+            <h2 className="mt-3 text-balance text-[22px] font-semibold tracking-tight sm:text-[26px]">
+              {t.hotspotTitle[lang]}
+            </h2>
+            <p className="mt-3 text-[15px] leading-relaxed text-fg-muted">
+              {t.hotspotIntro[lang]}
+            </p>
+          </div>
+
+          <div className="mt-8 grid gap-8 lg:grid-cols-2">
+            {hotspotScenes.map((scene) => (
+              <div key={scene.slug}>
+                <p className="mb-3 text-[13.5px] leading-relaxed text-fg-muted">
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-fg-faint">
+                    {t.hotspotPassage[lang]}:{" "}
+                  </span>
+                  {scene.passage[lang]}
+                </p>
+                <HotspotSceneView scene={scene} lang={lang} />
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <a
+              href="https://github.com/dcasadevall/hotspot"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-lg border border-line-strong px-4 py-2.5 text-[14px] font-medium transition-colors hover:border-accent hover:text-accent"
+            >
+              {t.viewSource[lang]}
+              <Arrow className="h-4 w-4" />
+            </a>
+            <p className="max-w-xl text-[12.5px] leading-relaxed text-fg-faint">
+              {t.hotspotNote[lang]}
+            </p>
+          </div>
+        </section>
+
         {/* Featured: a real snapshot, the numbers, and the links. */}
         <div className="mt-10 space-y-12">
           {featured.map((demo) => (
@@ -164,50 +208,6 @@ export default async function DemosPage({
             </article>
           ))}
         </div>
-
-        {/* The AI half: a scene you can actually touch. */}
-        <section className="mt-16">
-          <div className="max-w-2xl">
-            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
-              {t.hotspotTitle[lang]}
-            </p>
-            <h2 className="mt-3 text-balance text-[22px] font-semibold tracking-tight sm:text-[26px]">
-              {t.hotspotTitle[lang]}
-            </h2>
-            <p className="mt-3 text-[15px] leading-relaxed text-fg-muted">
-              {t.hotspotIntro[lang]}
-            </p>
-          </div>
-
-          <div className="mt-8 grid gap-8 lg:grid-cols-2">
-            {hotspotScenes.map((scene) => (
-              <div key={scene.slug}>
-                <p className="mb-3 text-[13.5px] leading-relaxed text-fg-muted">
-                  <span className="font-mono text-[11px] uppercase tracking-wider text-fg-faint">
-                    {t.hotspotPassage[lang]}:{" "}
-                  </span>
-                  {scene.passage[lang]}
-                </p>
-                <HotspotSceneView scene={scene} lang={lang} />
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <a
-              href="https://github.com/dcasadevall/hotspot"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg border border-line-strong px-4 py-2.5 text-[14px] font-medium transition-colors hover:border-accent hover:text-accent"
-            >
-              {t.viewSource[lang]}
-              <Arrow className="h-4 w-4" />
-            </a>
-            <p className="max-w-xl text-[12.5px] leading-relaxed text-fg-faint">
-              {t.hotspotNote[lang]}
-            </p>
-          </div>
-        </section>
 
         {/* Everything else: listed honestly, without inventing imagery. */}
         {rest.length > 0 ? (
