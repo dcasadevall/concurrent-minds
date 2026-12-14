@@ -16,6 +16,7 @@ export function Mark({ className = "" }: { className?: string }) {
 export function Header({ lang, path = "" }: { lang: Lang; path?: string }) {
   const nav = [
     { href: `/${lang}#components`, label: t.navComponents[lang] },
+    { href: `/${lang}/demos`, label: t.navDemos[lang] },
     { href: `/${lang}#proof`, label: t.navProof[lang] },
     { href: `/${lang}#track`, label: t.navTrack[lang] },
   ];

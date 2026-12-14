@@ -30,6 +30,7 @@ export const t = {
   // ── Nav ─────────────────────────────────────────────────────────────────
   navComponents: { en: "Components", es: "Componentes" } satisfies Dict,
   navProof: { en: "Proof", es: "Evidencia" } satisfies Dict,
+  navDemos: { en: "Demos", es: "Demos" } satisfies Dict,
   navTrack: { en: "Experience", es: "Experiencia" } satisfies Dict,
   navContact: { en: "Contact", es: "Contacto" } satisfies Dict,
   backToAll: { en: "All components", es: "Todos los componentes" } satisfies Dict,
@@ -45,7 +46,7 @@ export const t = {
     es: "Diseño, construyo y opero los dos tipos de sistema que se rompen primero bajo carga: backends multijugador servidor-autoritativos —replicación, sincronización de tick, streaming de baja latencia— y los pipelines de IA orquestados que convierten un tema en contenido multimodal acabado y verificado. Quince años haciéndolo, los últimos en el backend multijugador de Pokémon GO.",
   } satisfies Dict,
   heroCtaComponents: { en: "See the components", es: "Ver los componentes" } satisfies Dict,
-  heroCtaDemo: { en: "Play the demo", es: "Probar la demo" } satisfies Dict,
+  heroCtaDemo: { en: "See the demos", es: "Ver las demos" } satisfies Dict,
   availability: {
     en: "Available for engagements from 2027",
     es: "Disponible para proyectos a partir de 2027",
@@ -84,6 +85,25 @@ export const t = {
     en: "Systems that had to hold up with millions of people on them at once. Named references are available on request.",
     es: "Sistemas que tuvieron que aguantar con millones de personas encima a la vez. Referencias con nombre, disponibles a petición.",
   } satisfies Dict,
+
+  // ── Demos ───────────────────────────────────────────────────────────────
+  demosTitle: { en: "Demos", es: "Demos" } satisfies Dict,
+  demosIntro: {
+    en: "Things you can run, not screenshots of things I once ran. Each one is open source under my own name, with the measured numbers next to it.",
+    es: "Cosas que puedes ejecutar, no capturas de cosas que ejecuté una vez. Cada una es código abierto bajo mi nombre, con sus números medidos al lado.",
+  } satisfies Dict,
+  demosMore: {
+    en: "More open source",
+    es: "Más código abierto",
+  } satisfies Dict,
+  demosMoreIntro: {
+    en: "Smaller repositories that back up the same components.",
+    es: "Repositorios más pequeños que respaldan los mismos componentes.",
+  } satisfies Dict,
+  playDemo: { en: "Play the demo", es: "Probar la demo" } satisfies Dict,
+  viewSource: { en: "Source code", es: "Código fuente" } satisfies Dict,
+  runLocally: { en: "Run it locally", es: "Ejecútalo localmente" } satisfies Dict,
+  demoComponent: { en: "Component", es: "Componente" } satisfies Dict,
 
   // ── Contact ─────────────────────────────────────────────────────────────
   contactTitle: { en: "Get in touch", es: "Hablemos" } satisfies Dict,

@@ -137,14 +137,12 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
                 {t.heroCtaComponents[lang]}
                 <ArrowRight className="h-4 w-4" />
               </Link>
-              <a
-                href="https://play.unity.com/en/games/c6bef702-ce4b-4eb2-847a-cd47b182e7d6/ecs-multiplayer-prototype"
-                target="_blank"
-                rel="noreferrer"
+              <Link
+                href={`/${lang}/demos`}
                 className="inline-flex items-center gap-2 rounded-lg border border-line-strong px-4 py-2.5 text-[14px] font-medium transition-colors hover:border-accent hover:text-accent"
               >
                 {t.heroCtaDemo[lang]}
-              </a>
+              </Link>
               <span className="ml-1 text-[13.5px] text-fg-faint">{t.availability[lang]}</span>
             </div>
           </div>

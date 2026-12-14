@@ -11,6 +11,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "monthly" as const,
     priority: 1,
   }));
+  const demoPages = langs.map((lang) => ({
+    url: `${site.url}/${lang}/demos`,
+    lastModified: now,
+    changeFrequency: "monthly" as const,
+    priority: 0.9,
+  }));
   const detail = langs.flatMap((lang) =>
     components.map((c) => ({
       url: `${site.url}/${lang}/components/${c.slug}`,
@@ -19,5 +25,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     })),
   );
-  return [...home, ...detail];
+  return [...home, ...demoPages, ...detail];
 }
