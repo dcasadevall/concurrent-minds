@@ -102,6 +102,21 @@ export const t = {
     es: "Repositorios más pequeños que respaldan los mismos componentes.",
   } satisfies Dict,
   playDemo: { en: "Play the demo", es: "Probar la demo" } satisfies Dict,
+
+  // ── Interactive objects ─────────────────────────────────────────────────
+  hotspotTitle: {
+    en: "Interactive objects",
+    es: "Objetos interactivos",
+  } satisfies Dict,
+  hotspotIntro: {
+    en: "A generated picture is something you look at. This makes it something you touch: a language model picks what is worth highlighting, a detector finds it, a segmentation model masks it to the pixel, and an inpainting pass lights it up.",
+    es: "Una imagen generada es algo que miras. Esto la convierte en algo que tocas: un modelo de lenguaje elige qué merece destacarse, un detector lo encuentra, un modelo de segmentación lo recorta al píxel y una pasada de inpainting lo enciende.",
+  } satisfies Dict,
+  hotspotPassage: { en: "The passage", es: "El pasaje" } satisfies Dict,
+  hotspotNote: {
+    en: "Every box and glow layer below is real pipeline output, not hand-placed. The models are called when the examples are built, never when you open this page.",
+    es: "Cada recuadro y cada capa de brillo de abajo son salida real del pipeline, no colocados a mano. Los modelos se llaman al construir los ejemplos, nunca al abrir esta página.",
+  } satisfies Dict,
   viewSource: { en: "Source code", es: "Código fuente" } satisfies Dict,
   runLocally: { en: "Run it locally", es: "Ejecútalo localmente" } satisfies Dict,
 
