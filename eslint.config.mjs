@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Third-party build artefacts served as-is: the Unity WebGL player is
+    // generated, minified, and not ours to lint.
+    "public/play/**",
   ]),
 ]);
 

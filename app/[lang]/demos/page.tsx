@@ -149,10 +149,6 @@ export default async function DemosPage({
                   >
                     {t.viewSource[lang]}
                   </a>
-                  <span className="text-[12.5px] text-fg-faint">
-                    {t.demoComponent[lang]}{" "}
-                    {demo.components.map((n) => String(n).padStart(2, "0")).join(" · ")}
-                  </span>
                 </div>
               </div>
             </article>

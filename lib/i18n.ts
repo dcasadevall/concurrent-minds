@@ -103,7 +103,6 @@ export const t = {
   playDemo: { en: "Play the demo", es: "Probar la demo" } satisfies Dict,
   viewSource: { en: "Source code", es: "Código fuente" } satisfies Dict,
   runLocally: { en: "Run it locally", es: "Ejecútalo localmente" } satisfies Dict,
-  demoComponent: { en: "Component", es: "Componente" } satisfies Dict,
 
   // ── Contact ─────────────────────────────────────────────────────────────
   contactTitle: { en: "Get in touch", es: "Hablemos" } satisfies Dict,

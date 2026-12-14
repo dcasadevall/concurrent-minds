@@ -14,8 +14,6 @@ export type Demo = {
   stack: string[];
   /** Short measured facts. Numbers must come from a benchmark, not an estimate. */
   facts: Record<Lang, string>[];
-  /** Components from the technical annex this demonstrates. */
-  components: number[];
 };
 
 export const demos: Demo[] = [
@@ -26,23 +24,25 @@ export const demos: Demo[] = [
       es: "swarm — un millón de entidades, unos cientos en la red",
     },
     summary: {
-      en: "A Go server simulating one million entities at a fixed 30 Hz tick. Every client receives only the few hundred it can actually see: a spatial grid decides who is relevant, positions are quantised to 16 bits, and only changed fields go on the wire. Fly the camera through a live slice of the world and watch the numbers move.",
-      es: "Un servidor en Go que simula un millón de entidades a tick fijo de 30 Hz. Cada cliente recibe solo los pocos cientos que de verdad puede ver: una rejilla espacial decide quién es relevante, las posiciones se cuantizan a 16 bits y solo viajan los campos que cambian. Mueve la cámara por una porción viva del mundo y mira cómo cambian los números.",
+      en: "A Go server simulating a quarter of a million entities at a fixed 30 Hz tick. Every client receives only the few dozen it can actually see: a spatial grid decides who is relevant, positions are quantised to 16 bits, and only changed fields go on the wire. Fly the camera through a live slice of the world and watch the numbers move. The hosted demo runs on one shared core; the same code does a million entities in 1.04 ms on a laptop.",
+      es: "Un servidor en Go que simula un cuarto de millón de entidades a tick fijo de 30 Hz. Cada cliente recibe solo las pocas decenas que de verdad puede ver: una rejilla espacial decide quién es relevante, las posiciones se cuantizan a 16 bits y solo viajan los campos que cambian. Mueve la cámara por una porción viva del mundo y mira cómo cambian los números. La demo alojada corre en un solo núcleo compartido; el mismo código hace un millón de entidades en 1,04 ms en un portátil.",
     },
     image: "/demos/swarm.jpg",
     imageAlt: {
       en: "The swarm demo: coloured entities trailing across a dark field, with a stats panel reading one million simulated and 215 in view",
       es: "La demo swarm: entidades de colores dejando estela sobre un fondo oscuro, con un panel que indica un millón simuladas y 215 a la vista",
     },
+    play: "https://swarm-demo.fly.dev/",
     source: "https://github.com/dcasadevall/swarm",
     stack: ["Go", "WebSocket", "Canvas"],
+    // Measured on the hosted machine (shared-cpu-1x), not on a laptop: the
+    // page must agree with what a visitor actually sees in the HUD.
     facts: [
-      { en: "1,000,000 entities simulated", es: "1.000.000 de entidades simuladas" },
-      { en: "~215 sent to each client", es: "~215 enviadas a cada cliente" },
-      { en: "~66 KB/s per client", es: "~66 KB/s por cliente" },
-      { en: "1.04 ms to step a million", es: "1,04 ms por tick de un millón" },
+      { en: "250,000 entities simulated", es: "250.000 entidades simuladas" },
+      { en: "~56 sent to each client", es: "~56 enviadas a cada cliente" },
+      { en: "~18 KB/s per client", es: "~18 KB/s por cliente" },
+      { en: "36 % of the 33 ms tick budget", es: "36 % del presupuesto de 33 ms" },
     ],
-    components: [2, 3],
   },
   {
     slug: "multiplayer-prototype",
@@ -59,7 +59,9 @@ export const demos: Demo[] = [
       en: "The multiplayer prototype running in a browser: capsule players on a grid floor with health bars and a projectile in flight",
       es: "El prototipo multijugador en un navegador: jugadores cápsula sobre un suelo de rejilla con barras de vida y un proyectil en vuelo",
     },
-    play: "https://play.unity.com/en/games/c6bef702-ce4b-4eb2-847a-cd47b182e7d6/ecs-multiplayer-prototype",
+    // Static Unity build under public/. Next.js does not serve a directory index,
+    // so the file is named explicitly; vercel.json sets the gzip headers it needs.
+    play: "/play/multiplayer-prototype/index.html",
     source: "https://github.com/dcasadevall/multiplayer-prototype",
     stack: ["C#", ".NET 8", "Unity", "LiteNetLib"],
     facts: [
@@ -68,7 +70,6 @@ export const demos: Demo[] = [
       { en: "195 source files, 30 test files", es: "195 ficheros de código, 30 de test" },
       { en: "CI with coverage", es: "CI con cobertura" },
     ],
-    components: [1, 2, 3],
   },
   {
     slug: "grpc-backend",
@@ -88,7 +89,6 @@ export const demos: Demo[] = [
       { en: "Typed schemas, shared", es: "Esquemas tipados, compartidos" },
       { en: "Cloud deployment", es: "Despliegue en la nube" },
     ],
-    components: [3],
   },
   {
     slug: "tabletop-combat-helper",
@@ -108,7 +108,6 @@ export const demos: Demo[] = [
       { en: "Local-network multiplayer", es: "Multijugador en red local" },
       { en: "Session replay", es: "Repetición de sesión" },
     ],
-    components: [1],
   },
   {
     slug: "di-game-template",
@@ -128,7 +127,6 @@ export const demos: Demo[] = [
       { en: "Inversion of control", es: "Inversión de control" },
       { en: "Real/mock pairs", es: "Pares real/simulado" },
     ],
-    components: [7],
   },
 ];
 
