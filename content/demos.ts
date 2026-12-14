@@ -20,8 +20,8 @@ export const demos: Demo[] = [
   {
     slug: "swarm",
     title: {
-      en: "swarm — a million entities, a few hundred on the wire",
-      es: "swarm — un millón de entidades, unos cientos en la red",
+      en: "swarm — hundreds of thousands simulated, dozens on the wire",
+      es: "swarm — cientos de miles simuladas, decenas en la red",
     },
     summary: {
       en: "A Go server simulating a quarter of a million entities at a fixed 30 Hz tick. Every client receives only the few dozen it can actually see: a spatial grid decides who is relevant, positions are quantised to 16 bits, and only changed fields go on the wire. Fly the camera through a live slice of the world and watch the numbers move. The hosted demo runs on one shared core; the same code does a million entities in 1.04 ms on a laptop.",
