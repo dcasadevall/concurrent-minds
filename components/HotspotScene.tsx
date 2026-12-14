@@ -62,12 +62,15 @@ export function HotspotSceneView({
               src={region.glow}
               alt=""
               aria-hidden="true"
-              // Partial opacity, not full: the inpainter repaints the object
-              // outright, and at 100% the highlight reads as a different
-              // picture rather than the same object lit up. ~55% keeps the
-              // original underneath while the glow still reads clearly.
+              // Full opacity. The layer is already the finished image — the
+              // object lifted, everything else dimmed — so it replaces the
+              // base rather than tinting it. Blending at partial opacity
+              // (which made sense when this layer was generated and needed
+              // softening) averages the lit object with the unlit one beneath
+              // and washes it out to a pale ghost. Chrome disguised that;
+              // Safari did not.
               className={`absolute inset-0 h-full w-full transition-opacity duration-300 ${
-                active === region.id ? "opacity-[0.55]" : "opacity-0"
+                active === region.id ? "opacity-100" : "opacity-0"
               }`}
             />
           ))}
