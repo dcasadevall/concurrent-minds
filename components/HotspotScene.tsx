@@ -53,8 +53,12 @@ export function HotspotSceneView({
               src={region.glow}
               alt=""
               aria-hidden="true"
+              // Partial opacity, not full: the inpainter repaints the object
+              // outright, and at 100% the highlight reads as a different
+              // picture rather than the same object lit up. ~55% keeps the
+              // original underneath while the glow still reads clearly.
               className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${
-                active === region.id ? "opacity-100" : "opacity-0"
+                active === region.id ? "opacity-[0.55]" : "opacity-0"
               }`}
             />
           ))}
