@@ -52,7 +52,7 @@ export const t = {
   } satisfies Dict,
 
   // ── Components section ──────────────────────────────────────────────────
-  componentsTitle: { en: "Seven components", es: "Siete componentes" } satisfies Dict,
+  componentsTitle: { en: "The Platform", es: "La plataforma" } satisfies Dict,
   componentsIntro: {
     en: "The platform is built from seven components. The first three are published as open source under my own name and run in a demo you can play in a browser. The last four are designs of mine that have been in production since 2025 on a generative-learning platform.",
     es: "La plataforma se compone de siete componentes. Los tres primeros están publicados en código abierto bajo mi nombre y funcionan en una demo que puedes probar en el navegador. Los cuatro últimos son diseños propios en producción desde 2025 en una plataforma de aprendizaje generativo.",
