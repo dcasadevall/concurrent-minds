@@ -196,10 +196,15 @@ export const components: ComponentEntry[] = [
       ],
     },
     evidence: {
-      en: "My design, in production since 2025 on a generative-learning platform (US): tens of thousands of video segments generated, apps published on the App Store and Google Play, separate dev/staging/production environments. Track record: a secure video-streaming platform built earlier in my career.",
-      es: "Diseño propio, en producción desde 2025 en una plataforma de aprendizaje generativo (EE. UU.): decenas de miles de segmentos de vídeo generados, apps publicadas en App Store y Google Play, entornos dev/staging/producción separados. Trayectoria: plataforma de streaming de vídeo seguro construida antes en mi carrera.",
+      en: "My design, in production since 2025 on a generative-learning platform (US): tens of thousands of video segments generated, apps published on the App Store and Google Play, separate dev/staging/production environments. The orchestration and streaming pattern is published as segment-stream — a clean-room reference implementation that runs the whole flow offline with no API keys. Track record: a secure video-streaming platform built earlier in my career.",
+      es: "Diseño propio, en producción desde 2025 en una plataforma de aprendizaje generativo (EE. UU.): decenas de miles de segmentos de vídeo generados, apps publicadas en App Store y Google Play, entornos dev/staging/producción separados. El patrón de orquestación y streaming está publicado como segment-stream, una implementación de referencia escrita desde cero que ejecuta todo el flujo sin conexión y sin claves de API. Trayectoria: plataforma de streaming de vídeo seguro construida antes en mi carrera.",
     },
-    links: [],
+    links: [
+      {
+        label: { en: "Source code", es: "Código fuente" },
+        href: "https://github.com/dcasadevall/segment-stream",
+      },
+    ],
     diagram: "pipeline",
   },
   {

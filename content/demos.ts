@@ -48,6 +48,32 @@ export const demos: Demo[] = [
     ],
   },
   {
+    slug: "segment-stream",
+    title: {
+      en: "segment-stream — a pipeline that streams its own progress",
+      es: "segment-stream — un pipeline que transmite su propio progreso",
+    },
+    summary: {
+      en: "A document goes in; narrated, illustrated segments come back as they are finished, over a single SSE stream. Four phases — outline, script, assets, render — with the image and voice for each segment generated in parallel under a bounded pool, and every artefact keyed by a hash of what was asked for. Run it twice and nothing is regenerated; change the quality and everything is, because quality is part of the hash. Every model in the demo is a deterministic fake that does real work and takes real time, so the whole flow runs offline with no API keys.",
+      es: "Entra un documento; salen segmentos narrados e ilustrados a medida que se terminan, por un único flujo SSE. Cuatro fases —esquema, guion, activos y render— con la imagen y la voz de cada segmento generadas en paralelo bajo un pool acotado, y cada artefacto indexado por un hash de lo que se pidió. Ejecútalo dos veces y no se regenera nada; cambia la calidad y se regenera todo, porque la calidad forma parte del hash. Todos los modelos de la demo son dobles deterministas que hacen trabajo real y tardan tiempo real, así que el flujo entero corre sin conexión y sin claves de API.",
+    },
+    image: "/demos/segment-stream.jpg",
+    imageAlt: {
+      en: "The segment-stream demo mid-run: a row of worker slots above four segment cards, each with its generated image, narration, and green badges for text, image, audio and render",
+      es: "La demo de segment-stream en marcha: una fila de ranuras de trabajo sobre cuatro tarjetas de segmento, cada una con su imagen generada, su narración y etiquetas verdes de texto, imagen, audio y render",
+    },
+    source: "https://github.com/dcasadevall/segment-stream",
+    stack: ["TypeScript", "SSE", "Node"],
+    // Measured with `node dist/src/cli/main.js --text examples/astrolabe.txt
+    // --segments 4 --concurrency 3`, run twice against the same store.
+    facts: [
+      { en: "4 segments in 2.4 s, cold", es: "4 segmentos en 2,4 s, en frío" },
+      { en: "12 artefacts reused on a re-run", es: "12 artefactos reutilizados al repetir" },
+      { en: "Asset phase 1,563 ms → 18 ms", es: "Fase de activos: 1.563 ms → 18 ms" },
+      { en: "Runs offline, no API keys", es: "Funciona sin conexión ni claves" },
+    ],
+  },
+  {
     slug: "multiplayer-prototype",
     title: {
       en: "ECS multiplayer prototype",
