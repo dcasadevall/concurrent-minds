@@ -15,11 +15,9 @@ const options: { code: Lang; flag: string; label: string }[] = [
  * A dropdown rather than a segmented toggle: the trigger shows the selected
  * language, the alternatives appear only when asked for.
  *
- * `scroll={false}` is load-bearing. Next.js preserves scroll position across
- * navigation, so switching language from halfway down the page landed the
- * reader at the same pixel offset in a translation of different height — it
- * read as being thrown to the bottom. Each link also targets the bare path,
- * dropping any `#section` the nav left in the URL.
+ * Each link targets the bare path, dropping any `#section` the nav left in the
+ * URL — otherwise the anchor would survive the language switch. Landing at the
+ * top of the translated page is handled globally by ScrollToTop.
  *
  * Flags are usually a poor proxy for languages (Spanish is not only Spain).
  * They earn their place here because the audience is specific: an evaluator
@@ -89,7 +87,6 @@ export function LangMenu({ lang, path }: { lang: Lang; path: string }) {
                 key={opt.code}
                 href={`/${opt.code}${path}`}
                 hrefLang={opt.code}
-                scroll={false}
                 role="menuitem"
                 aria-current={selected ? "true" : undefined}
                 onClick={() => setOpen(false)}

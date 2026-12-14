@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { ScrollToTop } from "@/components/ScrollToTop";
 import { site } from "@/content/site";
 import { defaultLang, t } from "@/lib/i18n";
 import "./globals.css";
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang={defaultLang}>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+        <ScrollToTop />
         {children}
         <Analytics />
       </body>
