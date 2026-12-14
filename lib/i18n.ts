@@ -30,7 +30,7 @@ export const t = {
   // ── Nav ─────────────────────────────────────────────────────────────────
   navComponents: { en: "Components", es: "Componentes" } satisfies Dict,
   navProof: { en: "Proof", es: "Evidencia" } satisfies Dict,
-  navTrack: { en: "Track record", es: "Trayectoria" } satisfies Dict,
+  navTrack: { en: "Experience", es: "Experiencia" } satisfies Dict,
   navContact: { en: "Contact", es: "Contacto" } satisfies Dict,
   backToAll: { en: "All components", es: "Todos los componentes" } satisfies Dict,
 
@@ -79,10 +79,10 @@ export const t = {
   } satisfies Dict,
 
   // ── Track record ────────────────────────────────────────────────────────
-  trackTitle: { en: "Track record", es: "Trayectoria" } satisfies Dict,
+  trackTitle: { en: "What I bring", es: "Lo que aporto" } satisfies Dict,
   trackIntro: {
-    en: "Fifteen years building multiplayer backends, real-time systems and game engines — and, since 2024, AI generation pipelines in production.",
-    es: "Quince años construyendo backends multijugador, sistemas en tiempo real y motores de juego — y, desde 2024, pipelines de generación por IA en producción.",
+    en: "Systems that had to hold up with millions of people on them at once. Named references are available on request.",
+    es: "Sistemas que tuvieron que aguantar con millones de personas encima a la vez. Referencias con nombre, disponibles a petición.",
   } satisfies Dict,
 
   // ── Contact ─────────────────────────────────────────────────────────────

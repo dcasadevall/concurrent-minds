@@ -85,76 +85,46 @@ export const proof: ProofItem[] = [
   },
 ];
 
-export type Role = {
-  company: string;
-  when: Record<Lang, string>;
-  role: Record<Lang, string>;
+export type Credential = {
+  stat: Record<Lang, string>;
   body: Record<Lang, string>;
 };
 
 /**
- * Track record. Must not contradict the ENISA CV (Anexo A2).
- * No executive titles anywhere, by design.
+ * Anonymised credentials (decision 2026-12-14).
+ *
+ * No employer names on the public site: no current or recent employer, no client
+ * names. The named CV exists only in the private ENISA annex (Anexo A2).
+ * Pokemon GO is the one exception Daniel kept — 2018–2025 work, already public
+ * on dcasadevall.com, and the credential that actually signals the expertise.
  */
-export const roles: Role[] = [
+export const credentials: Credential[] = [
   {
-    company: "Activision Blizzard",
-    when: { en: "2025 — present", es: "2025 — actualidad" },
-    role: {
-      en: "Senior Software Engineer II — Gameplay (Multiplayer)",
-      es: "Senior Software Engineer II — Gameplay (Multijugador)",
-    },
+    stat: { en: "15 years", es: "15 años" },
     body: {
-      en: "Multiplayer engineering on a title in production: networking, server–client state replication and match telemetry.",
-      es: "Ingeniería multijugador en un título en producción: networking, replicación de estado entre servidor y clientes y telemetría de partida.",
+      en: "building multiplayer backends and real-time systems for titles with millions of concurrent users.",
+      es: "construyendo backends multijugador y sistemas en tiempo real para títulos con millones de usuarios concurrentes.",
     },
   },
   {
-    company: "IO Interactive",
-    when: { en: "2025", es: "2025" },
-    role: {
-      en: "Lead & Senior Online Programmer — Backend team lead",
-      es: "Lead & Senior Online Programmer — Lead del equipo de backend",
-    },
+    stat: { en: "99.9 %", es: "99,9 %" },
     body: {
-      en: "Led the backend and online-services team of the Barcelona studio for an MMORPG in development: online-service architecture, technical planning and code review.",
-      es: "Lead del equipo de backend y servicios online del estudio de Barcelona para un MMORPG en desarrollo: arquitectura de los servicios online, planificación técnica y revisión de código.",
+      en: "availability on the AR multiplayer services backend behind Pokémon GO, which I redesigned and implemented: clock synchronisation, client prediction and state reconciliation under 50 ms on mobile.",
+      es: "de disponibilidad en el backend de servicios multijugador AR de Pokémon GO, que rediseñé e implementé: sincronización de reloj, predicción de cliente y reconciliación de estado por debajo de 50 ms en móvil.",
     },
   },
   {
-    company: "Niantic",
-    when: { en: "2018 — 2025", es: "2018 — 2025" },
-    role: { en: "Staff Software Engineer", es: "Staff Software Engineer" },
+    stat: { en: "−30 % / −60 %", es: "−30 % / −60 %" },
     body: {
-      en: "Redesigned and implemented the AR multiplayer services backend behind Pokémon GO, Monster Hunter Now and Pikmin Bloom: 99.9 % availability, over 80 % test coverage. Built a web multiplayer engine with transform interpolation and clock synchronisation, and a server-authoritative framework with client prediction and state reconciliation under 50 ms on mobile. Authored the company-standard gRPC API, cutting boilerplate in half.",
-      es: "Rediseño e implementación del backend de servicios multijugador AR de Pokémon GO, Monster Hunter Now y Pikmin Bloom: 99,9 % de disponibilidad, más del 80 % de cobertura de tests. Motor multijugador web con interpolación de transformadas y sincronización de reloj, y framework servidor-autoritativo con predicción de cliente y reconciliación de estado por debajo de 50 ms en móvil. API gRPC estándar de la compañía, con la mitad de código repetitivo.",
+      en: "network load and deserialisation time, from a JSON-to-Protobuf migration across a mobile studio's entire catalogue — where I also architected the C# game engine used by every title.",
+      es: "de carga de red y de tiempo de deserialización, en una migración de JSON a Protobuf en todo el catálogo de un estudio móvil — donde además diseñé el motor de juego en C# usado por todos los títulos.",
     },
   },
   {
-    company: "Apple",
-    when: { en: "2017 — 2018", es: "2017 — 2018" },
-    role: { en: "Software Engineer", es: "Software Engineer" },
+    stat: { en: "Since 2024", es: "Desde 2024" },
     body: {
-      en: "Multithreaded QoS improvements worth up to 20 % more throughput in Mail and Calendar; refactored the iCloud/CalDAV sync layer for 10 % fewer errors and 15 % more coverage.",
-      es: "Mejoras de QoS multihilo de hasta un 20 % más de rendimiento en Mail y Calendar; refactor de la capa de sincronización iCloud/CalDAV con un 10 % menos de errores y un 15 % más de cobertura.",
-    },
-  },
-  {
-    company: "Storm8",
-    when: { en: "2014 — 2017, 2025", es: "2014 — 2017, 2025" },
-    role: { en: "Staff Software Engineer", es: "Staff Software Engineer" },
-    body: {
-      en: "Architect of the C# game engine — inversion of control, SOLID — used across every title in the company. Migrated all games from JSON to Protobuf: 30 % less network load, 60 % less deserialisation time.",
-      es: "Arquitecto del motor de juego en C# —inversión de control, SOLID— usado en todos los títulos de la compañía. Migración de todos los juegos de JSON a Protobuf: 30 % menos de carga de red y 60 % menos de tiempo de deserialización.",
-    },
-  },
-  {
-    company: "Market Motive",
-    when: { en: "2010 — 2014", es: "2010 — 2014" },
-    role: { en: "Lead Developer", es: "Lead Developer" },
-    body: {
-      en: "Secure video-streaming platform that brought piracy to zero; an HTML5 player with custom encryption; a single-page checkout that lifted conversion from 0.75 % to 1.2 %.",
-      es: "Plataforma de streaming de vídeo seguro que redujo la piratería a cero; reproductor HTML5 con cifrado propio; carrito de una sola página que subió la conversión del 0,75 % al 1,2 %.",
+      en: "designing and running AI generation pipelines in production: orchestrated multimodal generation, factual verification and automated evaluation, on a generative-learning platform.",
+      es: "diseñando y operando pipelines de generación por IA en producción: generación multimodal orquestada, verificación factual y evaluación automática, en una plataforma de aprendizaje generativo.",
     },
   },
 ];

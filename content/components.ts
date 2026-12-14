@@ -144,8 +144,8 @@ export const components: ComponentEntry[] = [
       ],
     },
     evidence: {
-      en: "Same repository (the Networking module: client/server abstractions and LiteNetLib adapters). Track record: a company-standard gRPC API at Niantic (−50 % boilerplate); a JSON→Protobuf migration across all Storm8 titles measured at −30 % network load and −60 % deserialisation time; a Java gRPC server for an application of my own.",
-      es: "Mismo repositorio (módulo Networking: abstracciones cliente/servidor y adaptadores LiteNetLib). Trayectoria: API gRPC estándar de la compañía en Niantic (−50 % de código repetitivo); migración JSON→Protobuf en todos los títulos de Storm8, medida en −30 % de carga de red y −60 % de tiempo de deserialización; servidor gRPC en Java para una aplicación propia.",
+      en: "Same repository (the Networking module: client/server abstractions and LiteNetLib adapters). Track record: a company-standard gRPC API at a world-scale AR game studio (â50 % boilerplate); a JSONâProtobuf migration across a mobile studio’s entire catalogue, measured at â30 % network load and â60 % deserialisation time; a Java gRPC server for an application of my own.",
+      es: "Mismo repositorio (módulo Networking: abstracciones cliente/servidor y adaptadores LiteNetLib). Trayectoria: API gRPC estándar de la compañía en un estudio de juegos AR a escala mundial (−50 % de código repetitivo); migración JSON→Protobuf en todo el catálogo de un estudio móvil, medida en −30 % de carga de red y −60 % de tiempo de deserialización; servidor gRPC en Java para una aplicación propia.",
     },
     links: [
       {
@@ -192,8 +192,8 @@ export const components: ComponentEntry[] = [
       ],
     },
     evidence: {
-      en: "My design, in production since 2025 on a generative-learning platform (US): tens of thousands of video segments generated, apps published on the App Store and Google Play, separate dev/staging/production environments. Track record: a secure video-streaming platform at Market Motive.",
-      es: "Diseño propio, en producción desde 2025 en una plataforma de aprendizaje generativo (EE. UU.): decenas de miles de segmentos de vídeo generados, apps publicadas en App Store y Google Play, entornos dev/staging/producción separados. Trayectoria: plataforma de streaming de vídeo seguro en Market Motive.",
+      en: "My design, in production since 2025 on a generative-learning platform (US): tens of thousands of video segments generated, apps published on the App Store and Google Play, separate dev/staging/production environments. Track record: a secure video-streaming platform built earlier in my career.",
+      es: "Diseño propio, en producción desde 2025 en una plataforma de aprendizaje generativo (EE. UU.): decenas de miles de segmentos de vídeo generados, apps publicadas en App Store y Google Play, entornos dev/staging/producción separados. Trayectoria: plataforma de streaming de vídeo seguro construida antes en mi carrera.",
     },
     links: [],
     diagram: "pipeline",
@@ -311,8 +311,8 @@ export const components: ComponentEntry[] = [
       ],
     },
     evidence: {
-      en: "My design, in production since 2025 on the same platform. Track record: a C# game engine built on inversion of control and interface-driven architecture, used across all Storm8 titles; a published dependency-injection game template.",
-      es: "Diseño propio, en producción desde 2025 en la misma plataforma. Trayectoria: motor de juego en C# con inversión de control y arquitectura por interfaces, usado en todos los títulos de Storm8; plantilla de juego con inyección de dependencias publicada.",
+      en: "My design, in production since 2025 on the same platform. Track record: a C# game engine built on inversion of control and interface-driven architecture, used across a mobile studio’s entire catalogue; a published dependency-injection game template.",
+      es: "Diseño propio, en producción desde 2025 en la misma plataforma. Trayectoria: motor de juego en C# con inversión de control y arquitectura por interfaces, usado en todo el catálogo de un estudio móvil; plantilla de juego con inyección de dependencias publicada.",
     },
     links: [
       {

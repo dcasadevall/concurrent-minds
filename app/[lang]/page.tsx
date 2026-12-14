@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Footer, Header, Mark } from "@/components/Chrome";
 import { components } from "@/content/components";
-import { proof, roles, site } from "@/content/site";
+import { credentials, proof, site } from "@/content/site";
 import { isLang, langs, t, type Lang } from "@/lib/i18n";
 
 export function generateStaticParams() {
@@ -269,24 +269,18 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
             intro={t.trackIntro[lang]}
           />
 
-          <ol className="mt-12 border-l border-line">
-            {roles.map((r) => (
-              <li key={r.company + r.when[lang]} className="relative pb-9 pl-7 last:pb-0">
-                <span
-                  className="absolute -left-[4.5px] top-[7px] h-[9px] w-[9px] rounded-full border-2 border-bg bg-line-strong"
-                  aria-hidden="true"
-                />
-                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <h3 className="text-[16px] font-semibold tracking-tight">{r.company}</h3>
-                  <span className="font-mono text-[11.5px] text-fg-faint">{r.when[lang]}</span>
-                </div>
-                <p className="mt-1 text-[14px] text-fg-muted">{r.role[lang]}</p>
-                <p className="mt-2.5 max-w-2xl text-[14.5px] leading-relaxed text-fg-muted">
-                  {r.body[lang]}
-                </p>
-              </li>
+          <dl className="mt-12 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2">
+            {credentials.map((c) => (
+              <div key={c.stat.en} className="bg-bg p-6">
+                <dt className="font-mono text-[22px] font-semibold tracking-tight text-accent">
+                  {c.stat[lang]}
+                </dt>
+                <dd className="mt-2.5 text-[14.5px] leading-relaxed text-fg-muted">
+                  {c.body[lang]}
+                </dd>
+              </div>
             ))}
-          </ol>
+          </dl>
         </section>
 
         {/* ── Contact ────────────────────────────────────────────────────── */}
