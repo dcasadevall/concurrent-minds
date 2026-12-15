@@ -174,8 +174,16 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
                         href={`/${lang}/components/${c.slug}`}
                         className="group flex h-full flex-col rounded-xl border border-line bg-bg-elevated p-5 transition-colors hover:border-accent"
                       >
-                        <span className="font-mono text-[11px] text-fg-faint">
+                        <span className="flex items-center gap-2 font-mono text-[11px] text-fg-faint">
                           {String(c.number).padStart(2, "0")}
+                          {/* A component whose standing differs from its
+                              group's says so on the card, where the group
+                              badge above would otherwise speak for it. */}
+                          {c.badge ? (
+                            <span className="rounded-full border border-accent/40 px-2 py-0.5 text-[10px] uppercase tracking-wider text-accent">
+                              {c.badge[lang]}
+                            </span>
+                          ) : null}
                         </span>
                         <span className="mt-2.5 text-balance text-[16px] font-semibold leading-snug tracking-tight">
                           {c.title[lang]}

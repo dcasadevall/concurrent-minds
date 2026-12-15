@@ -72,7 +72,8 @@ export default async function ComponentPage({
   const index = components.findIndex((x) => x.slug === slug);
   const prev = index > 0 ? components[index - 1] : null;
   const next = index < components.length - 1 ? components[index + 1] : null;
-  const badge = c.group === "realtime" ? t.openSource[lang] : t.inProduction[lang];
+  const badge =
+    c.badge?.[lang] ?? (c.group === "realtime" ? t.openSource[lang] : t.inProduction[lang]);
 
   return (
     <>
@@ -146,18 +147,28 @@ export default async function ComponentPage({
             <p className="text-[15px] leading-relaxed text-fg-muted">{c.evidence[lang]}</p>
             {c.links.length > 0 ? (
               <div className="mt-5 flex flex-wrap gap-2.5">
-                {c.links.map((l) => (
-                  <a
-                    key={l.href}
-                    href={l.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-line-strong px-3 py-1.5 text-[13px] font-medium transition-colors hover:border-accent hover:text-accent"
-                  >
-                    {l.label[lang]}
-                    <Arrow className="h-3.5 w-3.5" />
-                  </a>
-                ))}
+                {/* Most evidence is a repository and belongs in a new tab.
+                    A link into this site does not: it keeps the reader's
+                    language and stays in the tab they are already in. */}
+                {c.links.map((l) => {
+                  const internal = l.href?.startsWith("/") ?? false;
+                  const href = internal
+                    ? `/${lang}${l.href!.replace(/^\/(en|es)/, "")}`
+                    : l.href;
+                  const cls =
+                    "inline-flex items-center gap-1.5 rounded-lg border border-line-strong px-3 py-1.5 text-[13px] font-medium transition-colors hover:border-accent hover:text-accent";
+                  return internal ? (
+                    <Link key={l.href} href={href!} className={cls}>
+                      {l.label[lang]}
+                      <Arrow className="h-3.5 w-3.5" />
+                    </Link>
+                  ) : (
+                    <a key={l.href} href={href} target="_blank" rel="noreferrer" className={cls}>
+                      {l.label[lang]}
+                      <Arrow className="h-3.5 w-3.5" />
+                    </a>
+                  );
+                })}
               </div>
             ) : null}
           </div>

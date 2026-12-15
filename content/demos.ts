@@ -66,7 +66,10 @@ export const demos: Demo[] = [
       es: "Tres paneles en paralelo: un mapa de profundidad en escala de grises de un promontorio, la fotografía original y la misma escena con sus capas desplazadas por el puntero",
     },
     play: "/en/demos/parallax",
-    source: "https://concurrent-minds.dev/en/demos/parallax",
+    // The component page, not a repository: this one is proprietary and
+    // unpublished. It is also where the method is written out, which is what
+    // a reader following "source" from here actually wants.
+    source: "/en/components/depth-parallax",
     stack: ["TypeScript", "ffmpeg", "Depth + SAM"],
     facts: [
       { en: "3 depth planes, found per image", es: "3 planos, hallados por imagen" },

@@ -1,7 +1,7 @@
 import type { Lang } from "@/lib/i18n";
 
 /**
- * Diagrams for the seven components, redrawn from Anexo A3 so they inherit the
+ * Diagrams for the eight components, redrawn from Anexo A3 so they inherit the
  * page theme: strokes use currentColor, accents use the --accent token, and no
  * colour is baked in. Each is viewBox-scaled and scrolls horizontally on narrow
  * screens via the wrapper in the page.
@@ -393,6 +393,68 @@ export function Diagram({ name, lang }: Props) {
               "re-ejecución hasta umbral / sin mejora / máx. rondas · temas de sondeo separados de los de puntuación",
             )[lang]}
           </text>
+        </svg>
+      );
+
+    case "depth-parallax":
+      // Anexo A3 §8, redrawn. The last two boxes are accented because they are
+      // the two steps that make the effect possible: without the inpainted
+      // plate there is nothing behind the subject to reveal, and without
+      // depth-proportional layers the move is a pan rather than parallax.
+      return (
+        <svg viewBox="0 0 640 100" role="img" className="w-full min-w-[560px]">
+          <title>
+            {L(
+              "One image becomes depth, then planes, then a subject cut out and its background repainted, then layers composited at different speeds.",
+              "Una imagen se convierte en profundidad, luego en planos, luego en un sujeto recortado con su fondo repintado, y luego en capas compuestas a distintas velocidades.",
+            )[lang]}
+          </title>
+          <Defs />
+
+          <rect x="10" y="28" width="95" height="46" rx="8" className={boxCls} strokeWidth="1" />
+          <text x="57" y="48" textAnchor="middle" className={textCls} fontWeight="700">
+            {L("Image", "Imagen")[lang]}
+          </text>
+          <text x="57" y="63" textAnchor="middle" className={subCls}>
+            {L("a single view", "una sola vista")[lang]}
+          </text>
+
+          <rect x="125" y="28" width="95" height="46" rx="8" className={boxCls} strokeWidth="1" />
+          <text x="172" y="48" textAnchor="middle" className={textCls} fontWeight="700">
+            {L("Depth", "Profundidad")[lang]}
+          </text>
+          <text x="172" y="63" textAnchor="middle" className={subCls}>
+            {L("monocular estimate", "estimación monocular")[lang]}
+          </text>
+
+          <rect x="240" y="28" width="95" height="46" rx="8" className={boxCls} strokeWidth="1" />
+          <text x="287" y="48" textAnchor="middle" className={textCls} fontWeight="700">
+            {L("Planes", "Planos")[lang]}
+          </text>
+          <text x="287" y="63" textAnchor="middle" className={subCls}>
+            {L("k-means on the histogram", "k-means del histograma")[lang]}
+          </text>
+
+          <rect x="355" y="28" width="95" height="46" rx="8" className={accentCls} strokeWidth="1" />
+          <text x="402" y="48" textAnchor="middle" className={textCls} fontWeight="700">
+            {L("Subject + repaint", "Sujeto + repintado")[lang]}
+          </text>
+          <text x="402" y="63" textAnchor="middle" className={subCls}>
+            {L("uncovered background", "fondo descubierto")[lang]}
+          </text>
+
+          <rect x="470" y="28" width="160" height="46" rx="8" className={accentCls} strokeWidth="1" />
+          <text x="550" y="48" textAnchor="middle" className={textCls} fontWeight="700">
+            {L("Layered compositing", "Composición por capas")[lang]}
+          </text>
+          <text x="550" y="63" textAnchor="middle" className={subCls}>
+            {L("speed ∝ depth · nothing tears", "velocidad ∝ profundidad · nada se rasga")[lang]}
+          </text>
+
+          <path d="M105,51 L121,51" className={arrowCls} strokeWidth="1" markerEnd="url(#arrowhead)" />
+          <path d="M220,51 L236,51" className={arrowCls} strokeWidth="1" markerEnd="url(#arrowhead)" />
+          <path d="M335,51 L351,51" className={arrowCls} strokeWidth="1" markerEnd="url(#arrowhead)" />
+          <path d="M450,51 L466,51" className={arrowCls} strokeWidth="1" markerEnd="url(#arrowhead)" />
         </svg>
       );
 

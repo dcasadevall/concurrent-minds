@@ -208,14 +208,26 @@ export default async function DemosPage({
                       {t.runLocally[lang]}
                     </span>
                   )}
-                  <a
-                    href={demo.source}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 rounded-lg border border-line-strong px-4 py-2.5 text-[14px] font-medium transition-colors hover:border-accent hover:text-accent"
-                  >
-                    {t.viewSource[lang]}
-                  </a>
+                  {/* A proprietary component has no repository to open. Its
+                      source link points at the component page instead, which
+                      stays in the tab and is labelled for what it is. */}
+                  {demo.source.startsWith("/") ? (
+                    <Link
+                      href={`/${lang}${demo.source.replace(/^\/(en|es)/, "")}`}
+                      className="inline-flex items-center gap-2 rounded-lg border border-line-strong px-4 py-2.5 text-[14px] font-medium transition-colors hover:border-accent hover:text-accent"
+                    >
+                      {t.readMore[lang]}
+                    </Link>
+                  ) : (
+                    <a
+                      href={demo.source}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-2 rounded-lg border border-line-strong px-4 py-2.5 text-[14px] font-medium transition-colors hover:border-accent hover:text-accent"
+                    >
+                      {t.viewSource[lang]}
+                    </a>
+                  )}
                 </div>
               </div>
             </article>
@@ -232,9 +244,14 @@ export default async function DemosPage({
               {rest.map((demo) => (
                 <li key={demo.slug} className="bg-bg-elevated">
                   <a
-                    href={demo.source}
-                    target="_blank"
-                    rel="noreferrer"
+                    href={
+                      demo.source.startsWith("/")
+                        ? `/${lang}${demo.source.replace(/^\/(en|es)/, "")}`
+                        : demo.source
+                    }
+                    {...(demo.source.startsWith("/")
+                      ? {}
+                      : { target: "_blank", rel: "noreferrer" })}
                     className="group flex h-full flex-col p-5 transition-colors hover:bg-accent-soft"
                   >
                     <span className="flex items-center gap-2 text-[15px] font-medium tracking-tight">

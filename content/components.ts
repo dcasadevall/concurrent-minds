@@ -16,15 +16,26 @@ export type ComponentEntry = {
   evidence: Record<Lang, string>;
   links: Evidence[];
   diagram: string;
+  /**
+   * Overrides the badge its group would otherwise carry.
+   *
+   * The groups badge themselves — realtime is open source, AI is in
+   * production since 2025 — which held while every component fitted one of
+   * those two sentences. Component 8 does not: it is the applicant's own and
+   * deliberately unpublished, so it says so rather than borrowing a label
+   * that would be misleading in both directions.
+   */
+  badge?: Record<Lang, string>;
 };
 
 /**
- * The seven components of Concurrent Systems AI.
+ * The eight components of Concurrent Systems AI.
  *
  * Source of truth: Anexo A3 — "Componentes técnicos de Concurrent Systems AI"
  * (ENISA file, December 2026). Components 1–3 are published as open source;
  * 4–7 are designs running in production since 2025 on a generative-learning
- * platform (US). No client is named anywhere, by design.
+ * platform (US); 8 is proprietary and unpublished. No client is named
+ * anywhere, by design.
  */
 export const components: ComponentEntry[] = [
   {
@@ -330,6 +341,56 @@ export const components: ComponentEntry[] = [
       },
     ],
     diagram: "registry",
+  },
+
+  {
+    slug: "depth-parallax",
+    number: 8,
+    group: "ai",
+    title: {
+      en: "2.5D camera movement from a single still",
+      es: "Movimiento de cámara 2.5D a partir de una sola imagen",
+    },
+    tagline: {
+      en: "Real depth and motion from one picture: no shoot, no 3D model, negligible render cost.",
+      es: "Profundidad y movimiento reales a partir de una imagen fija: sin rodaje, sin modelado 3D, a coste de render despreciable.",
+    },
+    problem: {
+      en: "A generated still is static. Warping its pixels with a depth map is the obvious fix and is structurally incapable of the effect: a warp can only move pixels that already exist, so when the foreground shifts there is nothing to put in the gap, and the edge smears and tears. The published work reaches the same conclusion and resorts to point clouds and inpainting.",
+      es: "Una imagen fija generada es estática. Desplazar sus píxeles con un mapa de profundidad es la solución evidente y es estructuralmente incapaz de lograr el efecto: un desplazamiento solo mueve píxeles que ya existen, así que cuando el primer plano se mueve no hay nada que poner en el hueco, y el borde se estira y se desgarra. La literatura publicada llega a la misma conclusión y recurre a nubes de puntos y repintado.",
+    },
+    design: {
+      en: [
+        "Estimate depth per pixel from the single view.",
+        "Cluster the depth histogram into planes, with the boundaries derived from each image rather than from fixed rules: on a headland scene the figure sits between the near rocks and the far ridge, so any fixed threshold puts the wrong things together.",
+        "Segment the subject precisely, by silhouette rather than by depth band.",
+        "Inpaint the subject out of the backing plate, so the background it uncovers actually exists.",
+        "Composite the layers at rates proportional to depth: every layer moves rigidly and nothing tears.",
+      ],
+      es: [
+        "Estimar la profundidad por píxel a partir de la vista única.",
+        "Agrupar el histograma de profundidad en planos, con los límites derivados de cada imagen y no de reglas fijas: en una escena de acantilado la figura queda entre las rocas cercanas y la cresta lejana, así que cualquier umbral fijo junta lo que no debe.",
+        "Segmentar el sujeto con precisión, por silueta y no por banda de profundidad.",
+        "Repintar el sujeto fuera de la placa de fondo, para que el fondo que descubre exista de verdad.",
+        "Componer las capas a velocidades proporcionales a su profundidad: cada capa se mueve rígidamente y nada se rasga.",
+      ],
+    },
+    evidence: {
+      en: "My own technology, developed from scratch and not published. The know-how is in the parameters: which images admit parallax at all (depth separation, a solid silhouette, room to move) and where to cut the planes. There is an interactive demo where the camera is your pointer, and the same camera move runs per segment inside the text-to-video service.",
+      es: "Tecnología propia, desarrollada desde cero y no publicada. El conocimiento está en los parámetros: qué imágenes admiten paralaje (separación de profundidad, silueta sólida, espacio para moverse) y dónde cortar los planos. Hay una demo interactiva en la que la cámara es tu cursor, y ese mismo movimiento se aplica por segmento dentro del servicio de texto a vídeo.",
+    },
+    links: [
+      {
+        label: { en: "Interactive demo", es: "Demo interactiva" },
+        href: "/en/demos/parallax",
+      },
+      {
+        label: { en: "Inside text to video", es: "Dentro de texto a vídeo" },
+        href: "/en/demos/segments",
+      },
+    ],
+    diagram: "depth-parallax",
+    badge: { en: "Proprietary", es: "Tecnología propia" },
   },
 ];
 
