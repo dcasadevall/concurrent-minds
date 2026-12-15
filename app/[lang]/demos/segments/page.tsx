@@ -5,6 +5,7 @@ import { cacheLife } from "next/cache";
 import { Footer, Header } from "@/components/Chrome";
 import { SegmentGallery } from "@/components/SegmentGallery";
 import { PipelineFlow } from "@/components/PipelineFlow";
+import { RunningTally } from "@/components/RunningTally";
 import type { Clip } from "@/components/SegmentPlayer";
 import { site } from "@/content/site";
 import { isLang, langs, type Lang } from "@/lib/i18n";
@@ -18,8 +19,8 @@ const L = (en: string, es: string) => ({ en, es });
 const copy = {
   title: L("Text to video, live", "De texto a vídeo, en directo"),
   intro: L(
-    "Type a subject. Get a video in seconds.",
-    "Escribe un tema. Ten un vídeo en segundos.",
+    "Type a subject. Get a video in seconds, for pennies.",
+    "Escribe un tema. Ten un vídeo en segundos, por céntimos.",
   ),
   heading: L("Make one", "Crea uno"),
   blurb: L(
@@ -52,6 +53,14 @@ const copy = {
   share: L("Share", "Compartir"),
   copied: L("Link copied", "Enlace copiado"),
   how: L("How it works", "Cómo funciona"),
+  tallyVideos: L("videos made", "vídeos creados"),
+  tallySegments: L("segments", "segmentos"),
+  tallyImages: L("images generated", "imágenes generadas"),
+  tallySpent: L("spent, total", "gastado en total"),
+  tallyNote: L(
+    "Everything this demo has ever made. Cost is estimated from published provider rates, neither provider returns a billed figure, and it covers images, narration and the script.",
+    "Todo lo que esta demo ha creado. El coste es una estimación según las tarifas públicas de los proveedores, ninguno devuelve una cifra facturada, e incluye imágenes, narración y guion.",
+  ),
   back: L("The Platform", "La plataforma"),
 };
 
@@ -108,6 +117,39 @@ async function loadCarousel(endpoint: string): Promise<Clip[]> {
   }
 }
 
+type Totals = {
+  videos: number;
+  segments: number;
+  seconds: number;
+  images: number;
+  estimatedUsd: number;
+  pricedVideos: number;
+  ratesAsOf: string;
+};
+
+/**
+ * The tally, on the same terms as the carousel.
+ *
+ * Cached briefly rather than per request: it changes only when somebody
+ * generates something, and a visitor who has just done that should see their
+ * own video counted while they are still looking at it.
+ *
+ * The endpoint being down returns nothing and the band is simply not
+ * rendered, which is better than a row of zeros that reads as a broken demo.
+ */
+async function loadTotals(endpoint: string): Promise<Totals | null> {
+  "use cache";
+  cacheLife({ stale: 30, revalidate: 30, expire: 300 });
+  try {
+    const res = await fetch(`${endpoint}/api/health`);
+    if (!res.ok) return null;
+    const body = (await res.json()) as { totals?: Totals };
+    return body.totals ?? null;
+  } catch {
+    return null;
+  }
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -136,7 +178,10 @@ export default async function SegmentsDemo({
 
   // Absent in development, where the API runs on localhost.
   const endpoint = process.env["NEXT_PUBLIC_SEGMENT_API"] ?? "http://localhost:8900";
-  const initial = await loadCarousel(endpoint);
+  const [initial, totals] = await Promise.all([
+    loadCarousel(endpoint),
+    loadTotals(endpoint),
+  ]);
 
   return (
     <>
@@ -151,6 +196,19 @@ export default async function SegmentsDemo({
         <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-fg-muted">
           {copy.intro[lang]}
         </p>
+
+        {totals ? (
+          <RunningTally
+            totals={totals}
+            labels={{
+              videos: copy.tallyVideos[lang],
+              segments: copy.tallySegments[lang],
+              images: copy.tallyImages[lang],
+              spent: copy.tallySpent[lang],
+              note: copy.tallyNote[lang],
+            }}
+          />
+        ) : null}
 
         <SegmentGallery
           endpoint={endpoint}
