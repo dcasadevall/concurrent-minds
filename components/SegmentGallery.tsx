@@ -34,6 +34,8 @@ type Props = {
   };
 };
 
+type Clips = Clip & { title?: string };
+
 type State =
   | { status: "idle" }
   | { status: "working"; step: string }
@@ -51,7 +53,7 @@ export function SegmentGallery({ endpoint, initial, labels }: Props) {
   // what the server sent rather than refetching the list, which also means the
   // new video is first — where whoever just waited for it will look.
   const generate = async () => {
-    if (input.trim().length < 40) return;
+    if (input.trim().length < 3) return;
     setState({ status: "working", step: "" });
     try {
       const res = await fetch(`${endpoint}/api/generate`, {
@@ -111,8 +113,15 @@ export function SegmentGallery({ endpoint, initial, labels }: Props) {
                 <path d="M8 5v14l11-7z" />
               </svg>
             </span>
-            <span className="absolute inset-x-0 bottom-0 p-2.5 text-left font-mono text-[10.5px] text-white/85">
-              {clip.segments} {labels.segments} · {clip.seconds.toFixed(0)}s
+            <span className="absolute inset-x-0 bottom-0 p-2.5 text-left">
+              {(clip as Clips).title ? (
+                <span className="line-clamp-2 block text-[12px] font-medium leading-snug text-white">
+                  {(clip as Clips).title}
+                </span>
+              ) : null}
+              <span className="mt-0.5 block font-mono text-[10px] text-white/70">
+                {clip.segments} {labels.segments} · {clip.seconds.toFixed(0)}s
+              </span>
             </span>
           </button>
         ))}
@@ -128,20 +137,23 @@ export function SegmentGallery({ endpoint, initial, labels }: Props) {
         <h2 className="text-[15px] font-semibold tracking-tight">{labels.heading}</h2>
         <p className="mt-1.5 text-[14px] leading-relaxed text-fg-muted">{labels.blurb}</p>
 
-        <textarea
+        <input
+          type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && !working && input.trim().length >= 3) void generate();
+          }}
           placeholder={labels.placeholder}
-          rows={5}
-          maxLength={4000}
+          maxLength={300}
           disabled={working}
-          className="mt-4 w-full rounded-lg border border-line bg-surface p-3 font-mono text-[13px] leading-relaxed text-fg disabled:opacity-60"
+          className="mt-4 w-full rounded-lg border border-line bg-surface px-3.5 py-3 text-[15px] text-fg disabled:opacity-60"
         />
 
         <div className="mt-3 flex flex-wrap items-center gap-3">
           <button
             onClick={() => void generate()}
-            disabled={working || input.trim().length < 40}
+            disabled={working || input.trim().length < 3}
             className="rounded-lg bg-accent px-4 py-2.5 text-[14px] font-medium text-accent-fg transition-colors hover:bg-accent-hover disabled:opacity-40"
           >
             {working ? labels.generating : labels.generate}

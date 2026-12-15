@@ -17,8 +17,8 @@ const L = (en: string, es: string) => ({ en, es });
 const copy = {
   title: L("Text to video, live", "De texto a vídeo, en directo"),
   intro: L(
-    "Paste a few paragraphs and the pipeline turns them into a narrated, illustrated video: it splits the text into segments, draws an image and speaks the words for each one in parallel, moves a camera across every still, and joins the result.",
-    "Pega unos párrafos y el pipeline los convierte en un vídeo narrado e ilustrado: divide el texto en segmentos, dibuja una imagen y locuta las palabras de cada uno en paralelo, mueve una cámara sobre cada imagen fija y une el resultado.",
+    "Type a subject. The pipeline writes a script, draws an image and speaks the words for each segment in parallel, moves a camera across every still, and joins the result into a narrated video.",
+    "Escribe un tema. El pipeline redacta un guion, dibuja una imagen y locuta las palabras de cada segmento en paralelo, mueve una cámara sobre cada imagen fija y une el resultado en un vídeo narrado.",
   ),
   note: L(
     "The engine is not published. What is public is this — a thing that runs.",
@@ -26,12 +26,12 @@ const copy = {
   ),
   heading: L("Make one", "Crea uno"),
   blurb: L(
-    "A few paragraphs works best — each becomes a segment. Free, limited to ten a day per visitor so the demo stays up.",
-    "Funciona mejor con varios párrafos: cada uno es un segmento. Gratis, con un límite de diez al día por visitante para que la demo siga en pie.",
+    "A title or a question. Free, limited to ten a day per visitor so the demo stays up.",
+    "Un título o una pregunta. Gratis, con un límite de diez al día por visitante para que la demo siga en pie.",
   ),
   placeholder: L(
-    "Paste a few paragraphs…",
-    "Pega unos párrafos…",
+    "Why lighthouses were built where they were",
+    "Por qué los faros se construyeron donde se construyeron",
   ),
   generate: L("Generate", "Generar"),
   generating: L("Generating…", "Generando…"),
@@ -58,8 +58,8 @@ const copy = {
 
 const STEPS = [
   L(
-    "**Outline.** The text is split on its own paragraph breaks — somebody who paragraphs their writing has already said where the segments go.",
-    "**Esquema.** El texto se divide por sus propios saltos de párrafo: quien escribe en párrafos ya ha dicho dónde van los segmentos.",
+    "**Script.** A language model turns the subject into a handful of spoken paragraphs, one per segment. Text is the cheapest call in the pipeline by an order of magnitude, so there is no reason to make anyone write what a model can.",
+    "**Guion.** Un modelo de lenguaje convierte el tema en unos pocos párrafos hablados, uno por segmento. El texto es la llamada más barata del pipeline por un orden de magnitud, así que no tiene sentido pedirle a nadie que escriba lo que un modelo puede escribir.",
   ),
   L(
     "**Image and voice, together.** Neither depends on the other and the image is the slow one, so they run at the same time. Serialising them would roughly double the wait for nothing.",
