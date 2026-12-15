@@ -31,10 +31,10 @@ type Props = {
     close: string;
     segments: string;
     remaining: string;
+    share: string;
+    copied: string;
   };
 };
-
-type Clips = Clip & { title?: string };
 
 type State =
   | { status: "idle" }
@@ -114,9 +114,9 @@ export function SegmentGallery({ endpoint, initial, labels }: Props) {
               </svg>
             </span>
             <span className="absolute inset-x-0 bottom-0 p-2.5 text-left">
-              {(clip as Clips).title ? (
+              {clip.title ? (
                 <span className="line-clamp-2 block text-[12px] font-medium leading-snug text-white">
-                  {(clip as Clips).title}
+                  {clip.title}
                 </span>
               ) : null}
               <span className="mt-0.5 block font-mono text-[10px] text-white/70">
@@ -174,7 +174,13 @@ export function SegmentGallery({ endpoint, initial, labels }: Props) {
           clips={clips}
           startAt={open}
           onClose={() => setOpen(null)}
-          labels={{ of: labels.of, close: labels.close, segments: labels.segments }}
+          labels={{
+            of: labels.of,
+            close: labels.close,
+            segments: labels.segments,
+            share: labels.share,
+            copied: labels.copied,
+          }}
         />
       ) : null}
     </>

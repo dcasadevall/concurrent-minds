@@ -52,6 +52,8 @@ const copy = {
   close: L("Close", "Cerrar"),
   segments: L("segments", "segmentos"),
   remaining: L("left today", "restantes hoy"),
+  share: L("Share", "Compartir"),
+  copied: L("Link copied", "Enlace copiado"),
   how: L("How it works", "Cómo funciona"),
   back: L("The Platform", "La plataforma"),
 };
@@ -173,6 +175,8 @@ export default async function SegmentsDemo({
             close: copy.close[lang],
             segments: copy.segments[lang],
             remaining: copy.remaining[lang],
+            share: copy.share[lang],
+            copied: copy.copied[lang],
           }}
         />
 
