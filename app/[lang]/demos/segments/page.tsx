@@ -116,7 +116,7 @@ export async function generateMetadata({
   const { lang } = await params;
   if (!isLang(lang)) return {};
   return {
-    title: `${copy.title[lang]} — ${site.name}`,
+    title: `${copy.title[lang]} · ${site.name}`,
     description: copy.intro[lang],
     alternates: {
       canonical: `/${lang}/demos/segments`,

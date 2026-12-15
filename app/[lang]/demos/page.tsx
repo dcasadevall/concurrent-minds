@@ -21,7 +21,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { lang } = await params;
   if (!isLang(lang)) return {};
-  const title = `${t.demosTitle[lang]} — ${site.name}`;
+  const title = `${t.demosTitle[lang]} · ${site.name}`;
   return {
     title,
     description: t.demosIntro[lang],

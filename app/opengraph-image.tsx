@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = "Concurrent Minds — real-time systems and AI generation pipelines";
+export const alt = "Concurrent Minds: real-time systems and AI generation pipelines";
 
 /**
  * Link-preview card. Shares the mark and palette with the site so a pasted

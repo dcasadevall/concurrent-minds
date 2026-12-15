@@ -20,7 +20,7 @@ export async function generateMetadata({
   const { lang, slug } = await params;
   const c = getComponent(slug);
   if (!isLang(lang) || !c) return {};
-  const title = `${c.title[lang]} — ${site.name}`;
+  const title = `${c.title[lang]} · ${site.name}`;
   return {
     title,
     description: c.tagline[lang],
