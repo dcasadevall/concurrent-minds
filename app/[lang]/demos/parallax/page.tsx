@@ -17,7 +17,7 @@ const copy = {
   eyebrow: L("The Platform", "La plataforma"),
   title: L("Depth from one photograph", "Profundidad a partir de una foto"),
   intro: L(
-    "Move the pointer over the third panel. Nothing is being generated — the layers were cut once, and your browser is moving them.",
+    "Move the pointer over the third panel. Nothing is being generated, the layers were cut once, and your browser is moving them.",
     "Mueve el puntero sobre el tercer panel. No se está generando nada: las capas se recortaron una vez y tu navegador las está moviendo.",
   ),
   depth: L("Depth", "Profundidad"),
@@ -30,7 +30,7 @@ const copy = {
 
 const STEPS = [
   L(
-    "**Depth.** A model estimates how far away every pixel is. It returns a surface, not a set of objects — and it guesses convex, so a flat brass dial comes back as a dome.",
+    "**Depth.** A model estimates how far away every pixel is. It returns a surface, not a set of objects, and it guesses convex, so a flat brass dial comes back as a dome.",
     "**Profundidad.** Un modelo estima a qué distancia está cada píxel. Devuelve una superficie, no un conjunto de objetos, y tiende a lo convexo: un disco plano de latón vuelve como una cúpula.",
   ),
   L(

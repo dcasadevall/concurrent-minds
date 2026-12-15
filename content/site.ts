@@ -42,8 +42,8 @@ export const credentials: Credential[] = [
   {
     stat: { en: "−30 % / −60 %", es: "−30 % / −60 %" },
     body: {
-      en: "network load and deserialisation time, from a JSON-to-Protobuf migration across a mobile studio's entire catalogue — where I also architected the C# game engine used by every title.",
-      es: "de carga de red y de tiempo de deserialización, en una migración de JSON a Protobuf en todo el catálogo de un estudio móvil — donde además diseñé el motor de juego en C# usado por todos los títulos.",
+      en: "network load and deserialisation time, from a JSON-to-Protobuf migration across a mobile studio's entire catalogue, where I also architected the C# game engine used by every title.",
+      es: "de carga de red y de tiempo de deserialización, en una migración de JSON a Protobuf en todo el catálogo de un estudio móvil, donde además diseñé el motor de juego en C# usado por todos los títulos.",
     },
   },
   {

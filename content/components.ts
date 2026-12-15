@@ -92,13 +92,13 @@ export const components: ComponentEntry[] = [
     design: {
       en: [
         "Client and server share one logical clock. The client estimates the server tick and runs just far enough ahead that its inputs arrive on time.",
-        "The server replicates the world as per-entity, per-component deltas — only what changed since the last tick that client confirmed.",
+        "The server replicates the world as per-entity, per-component deltas, only what changed since the last tick that client confirmed.",
         "A full snapshot is sent on connect, so a joining client starts consistent.",
         "A component-type registry assigns stable identifiers for serialisation.",
       ],
       es: [
         "Cliente y servidor comparten un mismo reloj lógico. El cliente estima el tick del servidor y se adelanta lo justo para que sus entradas lleguen a tiempo.",
-        "El servidor replica el mundo como deltas por entidad y por componente — solo lo que cambió desde el último tick confirmado por ese cliente.",
+        "El servidor replica el mundo como deltas por entidad y por componente, solo lo que cambió desde el último tick confirmado por ese cliente.",
         "Al conectar se envía un snapshot completo, de modo que un cliente que entra arranca consistente.",
         "Un registro de tipos de componente asigna identificadores estables para la serialización.",
       ],
@@ -113,7 +113,7 @@ export const components: ComponentEntry[] = [
         href: "https://github.com/dcasadevall/multiplayer-prototype",
       },
       {
-        label: { en: "swarm — at 1M entities", es: "swarm — con 1M de entidades" },
+        label: { en: "swarm: at 1M entities", es: "swarm: con 1M de entidades" },
         href: "https://github.com/dcasadevall/swarm",
       },
     ],
@@ -172,7 +172,7 @@ export const components: ComponentEntry[] = [
       es: "Pipeline de generación multimodal orquestado",
     },
     tagline: {
-      en: "A topic becomes narrated, illustrated video in minutes — streamed as it is built.",
+      en: "A topic becomes narrated, illustrated video in minutes: streamed as it is built.",
       es: "Un tema se convierte en vídeo narrado e ilustrado en minutos, servido mientras se construye.",
     },
     problem: {
@@ -184,19 +184,19 @@ export const components: ComponentEntry[] = [
         "Three chained phases: structure (classify the topic, build an outline), content (a script per segment, through the factual gate), assets and render (image and voice generated in parallel per segment).",
         "The whole run is served to the client as a single SSE stream with per-phase and per-segment events, so progress shown is real progress.",
         "Rendering runs on a stateless fleet of Go services: any machine can encode any clip.",
-        "Clips are reused by content hash — quality is part of the hash — so changing one segment leaves the others untouched.",
+        "Clips are reused by content hash: quality is part of the hash, so changing one segment leaves the others untouched.",
         "Long tasks run as durable flows with retries and resumption.",
       ],
       es: [
         "Tres fases encadenadas: estructura (clasificar el tema, construir el esquema), contenido (un guion por segmento, que pasa por la puerta factual) y activos y render (imagen y voz generadas en paralelo por segmento).",
         "Toda la ejecución se sirve al cliente como un único flujo SSE con eventos por fase y por segmento, de modo que el progreso mostrado es progreso real.",
         "El render corre en una flota de servicios Go sin estado: cualquier máquina puede codificar cualquier clip.",
-        "Los clips se reutilizan por hash de contenido —la calidad forma parte del hash—, así que cambiar un segmento no vuelve a renderizar los demás.",
+        "Los clips se reutilizan por hash de contenido -la calidad forma parte del hash-, así que cambiar un segmento no vuelve a renderizar los demás.",
         "Las tareas largas corren como flujos durables con reintentos y reanudación.",
       ],
     },
     evidence: {
-      en: "My design, in production since 2025 on a generative-learning platform (US): tens of thousands of video segments generated, apps published on the App Store and Google Play, separate dev/staging/production environments. The orchestration and streaming pattern is published as segment-stream — a clean-room reference implementation that runs the whole flow offline with no API keys. Track record: a secure video-streaming platform built earlier in my career.",
+      en: "My design, in production since 2025 on a generative-learning platform (US): tens of thousands of video segments generated, apps published on the App Store and Google Play, separate dev/staging/production environments. The orchestration and streaming pattern is published as segment-stream, a clean-room reference implementation that runs the whole flow offline with no API keys. Track record: a secure video-streaming platform built earlier in my career.",
       es: "Diseño propio, en producción desde 2025 en una plataforma de aprendizaje generativo (EE. UU.): decenas de miles de segmentos de vídeo generados, apps publicadas en App Store y Google Play, entornos dev/staging/producción separados. El patrón de orquestación y streaming está publicado como segment-stream, una implementación de referencia escrita desde cero que ejecuta todo el flujo sin conexión y sin claves de API. Trayectoria: plataforma de streaming de vídeo seguro construida antes en mi carrera.",
     },
     links: [
@@ -225,14 +225,14 @@ export const components: ComponentEntry[] = [
     },
     design: {
       en: [
-        "Detection: an independent model classifies problems against a closed taxonomy of six classes — false fact, wrong figure, misattribution, anachronism, unverifiable claim, misleading frame.",
+        "Detection: an independent model classifies problems against a closed taxonomy of six classes, false fact, wrong figure, misattribution, anachronism, unverifiable claim, misleading frame.",
         "Repair: a minimal rewrite of only the affected sentences.",
         "The repair is rejected if it changes more than 20 % of the length, or if it introduces new problems.",
         "On doubt the gate fails open: it keeps the original and logs the incident, so production is never blocked by the safety net.",
         "For time-sensitive topics, generation runs with live search and the provenance of each claim is stored.",
       ],
       es: [
-        "Detección: un modelo independiente clasifica los problemas según una taxonomía cerrada de seis clases — hecho falso, cifra incorrecta, atribución errónea, anacronismo, afirmación no verificable y marco engañoso.",
+        "Detección: un modelo independiente clasifica los problemas según una taxonomía cerrada de seis clases, hecho falso, cifra incorrecta, atribución errónea, anacronismo, afirmación no verificable y marco engañoso.",
         "Reparación: reescritura mínima solo de las frases afectadas.",
         "La reparación se rechaza si altera más del 20 % de la longitud o si introduce problemas nuevos.",
         "Ante la duda, la puerta falla abierta: conserva el original y registra el incidente, para que la red de seguridad nunca bloquee la producción.",
@@ -255,8 +255,8 @@ export const components: ComponentEntry[] = [
       es: "Laboratorio de evaluación auto-mejorante",
     },
     tagline: {
-      en: "Generate, judge, rewrite the prompt, run it again — without a human in every loop.",
-      es: "Generar, juzgar, reescribir el prompt y volver a ejecutar — sin un humano en cada vuelta.",
+      en: "Generate, judge, rewrite the prompt, run it again: without a human in every loop.",
+      es: "Generar, juzgar, reescribir el prompt y volver a ejecutar: sin un humano en cada vuelta.",
     },
     problem: {
       en: "Prompt quality decays and drifts, and tuning it by hand does not scale. Tuning it automatically risks overfitting to whatever you measured.",
@@ -265,7 +265,7 @@ export const components: ComponentEntry[] = [
     design: {
       en: [
         "Content is generated for a set of scoring topics using prompt version N.",
-        "An independent judge model grades it against a rubric — deliberately a different model from the generator.",
+        "An independent judge model grades it against a rubric: deliberately a different model from the generator.",
         "A third step rewrites the prompt from the observed failures, and the loop runs again.",
         "The loop stops on a quality threshold, on lack of improvement, or at a maximum number of rounds.",
         "A separate set of probe topics guards against the prompt overfitting to the scoring topics.",
@@ -273,7 +273,7 @@ export const components: ComponentEntry[] = [
       ],
       es: [
         "Se genera contenido para un conjunto de temas de puntuación con la versión N del prompt.",
-        "Un modelo juez independiente lo califica contra una rúbrica — deliberadamente un modelo distinto del generador.",
+        "Un modelo juez independiente lo califica contra una rúbrica: deliberadamente un modelo distinto del generador.",
         "Un tercer paso reescribe el prompt a partir de los fallos observados y el bucle vuelve a ejecutarse.",
         "El bucle termina por umbral de calidad, por falta de mejora o por número máximo de rondas.",
         "Un conjunto separado de temas de sondeo evita que el prompt se sobreajuste a los temas de puntuación.",
@@ -300,22 +300,22 @@ export const components: ComponentEntry[] = [
       es: "Cambiar de modelo es un cambio de configuración; las composiciones idénticas comparten cada render.",
     },
     problem: {
-      en: "Model providers change prices, quality and availability constantly. A product wired directly to one of them is hostage to it — and pays again for content it has already produced.",
-      es: "Los proveedores de modelos cambian precios, calidad y disponibilidad constantemente. Un producto acoplado a uno de ellos queda rehén — y paga dos veces por contenido que ya produjo.",
+      en: "Model providers change prices, quality and availability constantly. A product wired directly to one of them is hostage to it, and pays again for content it has already produced.",
+      es: "Los proveedores de modelos cambian precios, calidad y disponibilidad constantemente. Un producto acoplado a uno de ellos queda rehén, y paga dos veces por contenido que ya produjo.",
     },
     design: {
       en: [
-        "Every capability — language, image, voice, render, motion, segmentation, vectors — is reached through an interface of my own, with a real/mock pair per provider.",
+        "Every capability: language, image, voice, render, motion, segmentation, vectors, is reached through an interface of my own, with a real/mock pair per provider.",
         "Models are named as provider:model strings, so moving from Gemini to GPT or Claude is a configuration change rather than a code change.",
         "Load tests run against the mocks, at no inference cost.",
-        "Generated content is indexed by its canonical composition tuple — voice, visual style, teaching style, language — not by 'persona'.",
+        "Generated content is indexed by its canonical composition tuple, voice, visual style, teaching style, language, not by 'persona'.",
         "Two configurations that match on that tuple share all their renders, so the marginal cost of generation falls as the catalogue grows.",
       ],
       es: [
-        "Cada capacidad —lenguaje, imagen, voz, render, movimiento, segmentación, vectores— se accede a través de una interfaz propia, con un par real/simulado por proveedor.",
+        "Cada capacidad -lenguaje, imagen, voz, render, movimiento, segmentación, vectores- se accede a través de una interfaz propia, con un par real/simulado por proveedor.",
         "Los modelos se designan como cadenas proveedor:modelo, de modo que pasar de Gemini a GPT o Claude es un cambio de configuración y no de código.",
         "Las pruebas de carga se ejecutan contra los simulados, sin coste de inferencia.",
-        "El contenido generado se indexa por su tupla canónica de composición —voz, estilo visual, estilo docente, idioma— y no por «persona».",
+        "El contenido generado se indexa por su tupla canónica de composición -voz, estilo visual, estilo docente, idioma- y no por «persona».",
         "Dos configuraciones que coincidan en esa tupla comparten todos sus renders, de modo que el coste marginal de generación baja a medida que crece el catálogo.",
       ],
     },

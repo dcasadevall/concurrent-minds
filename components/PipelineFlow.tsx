@@ -284,7 +284,7 @@ export function PipelineFlow({ lang, variant = "platform" }: Props) {
       <figcaption className="mt-2 text-[12.5px] text-fg-muted">
         {(variant === "demo"
           ? L(
-              "Two segments generate at once because the pool holds two slots; the third waits for one to free. Within a segment the image and the voice run together — neither depends on the other, and the image is the slow one.",
+              "Two segments generate at once because the pool holds two slots; the third waits for one to free. Within a segment the image and the voice run together, neither depends on the other, and the image is the slow one.",
               "Dos segmentos se generan a la vez porque el pool tiene dos ranuras; el tercero espera a que se libere una. Dentro de cada segmento la imagen y la voz van juntas: ninguna depende de la otra y la imagen es la lenta.",
             )
           : L(

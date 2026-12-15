@@ -56,7 +56,7 @@ export const hotspotScenes: HotspotScene[] = [
         id: "astrolabe",
         target: { en: "astrolabe", es: "astrolabio" },
         explainer: {
-          en: "A navigational instrument that measures the angle between the horizon and a star — enough to work out latitude at sea.",
+          en: "A navigational instrument that measures the angle between the horizon and a star, enough to work out latitude at sea.",
           es: "Un instrumento de navegación que mide el ángulo entre el horizonte y una estrella: lo suficiente para deducir la latitud en el mar.",
         },
         glow: "/demos/hotspot/astrolabe-0-astrolabe-glow.jpg",
@@ -85,8 +85,8 @@ export const hotspotScenes: HotspotScene[] = [
         id: "compound-microscope",
         target: { en: "compound microscope", es: "microscopio compuesto" },
         explainer: {
-          en: "Two lens systems in series — objective and eyepiece — multiply their magnifications, which is how a few hundred times becomes possible at all.",
-          es: "Dos sistemas de lentes en serie —objetivo y ocular— multiplican sus aumentos, que es lo que hace posible llegar a unos cientos de veces.",
+          en: "Two lens systems in series: objective and eyepiece, multiply their magnifications, which is how a few hundred times becomes possible at all.",
+          es: "Dos sistemas de lentes en serie -objetivo y ocular- multiplican sus aumentos, que es lo que hace posible llegar a unos cientos de veces.",
         },
         glow: "/demos/hotspot/microscope-0-compound-microscope-glow.jpg",
         bounds: { x: 276, y: 23, width: 471, height: 711 },

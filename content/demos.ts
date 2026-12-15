@@ -22,11 +22,11 @@ export const demos: Demo[] = [
   {
     slug: "text-to-video",
     title: {
-      en: "Text to video — type a subject, get a video",
-      es: "De texto a vídeo — escribe un tema, ten un vídeo",
+      en: "Text to video: type a subject, get a video in seconds, for pennies",
+      es: "De texto a vídeo: escribe un tema y ten un vídeo en segundos, por céntimos",
     },
     summary: {
-      en: "The production engine, running. A subject goes in; a language model writes a script, an image and a voice are generated for each segment at the same time, a camera moves across every still, and the segments are joined into a narrated vertical video — in about twenty seconds. Free, ten a day per visitor. The engine itself is not published; the open reference implementation of the pattern it runs is segment-stream, below.",
+      en: "The production engine, running. A subject goes in; a language model writes a script, an image and a voice are generated for each segment at the same time, a camera moves across every still, and the segments are joined into a narrated vertical video, in about twenty seconds. Free, ten a day per visitor. The engine itself is not published; the open reference implementation of the pattern it runs is segment-stream, below.",
       es: "El motor de producción, funcionando. Entra un tema; un modelo de lenguaje redacta un guion, se generan a la vez una imagen y una voz por segmento, una cámara recorre cada imagen fija y los segmentos se unen en un vídeo vertical narrado, en unos veinte segundos. Gratis, diez al día por visitante. El motor no está publicado; la implementación de referencia abierta del patrón que ejecuta es segment-stream, más abajo.",
     },
     // No poster: the gallery on the page is the demo, and a still of a still
@@ -50,11 +50,11 @@ export const demos: Demo[] = [
   {
     slug: "depth-parallax",
     title: {
-      en: "Depth parallax — move the camera yourself",
-      es: "Paralaje por profundidad — mueve tú la cámara",
+      en: "Depth parallax: move the camera yourself",
+      es: "Paralaje por profundidad: mueve tú la cámara",
     },
     summary: {
-      en: "One photograph, taken apart. A model estimates how far away every pixel is, the depth histogram is clustered into planes, the subject is cut out precisely, and the background is repainted without it — so that when the foreground moves, what it uncovers is a plausible scene rather than a smear. The layers are cut once; your browser moves them, so the camera is yours and costs nothing. The side-by-side shows the depth map and the original alongside the result.",
+      en: "One photograph, taken apart. A model estimates how far away every pixel is, the depth histogram is clustered into planes, the subject is cut out precisely, and the background is repainted without it, so that when the foreground moves, what it uncovers is a plausible scene rather than a smear. The layers are cut once; your browser moves them, so the camera is yours and costs nothing. The side-by-side shows the depth map and the original alongside the result.",
       es: "Una fotografía, desmontada. Un modelo estima a qué distancia está cada píxel, se agrupa el histograma de profundidad en planos, se recorta el sujeto con precisión y se repinta el fondo sin él, de modo que cuando el primer plano se mueve, lo que descubre es una escena plausible y no un borrón. Las capas se recortan una vez; tu navegador las mueve, así que la cámara es tuya y no cuesta nada. La vista en paralelo muestra el mapa de profundidad y el original junto al resultado.",
     },
     image: "/demos/depth-parallax.jpg",
@@ -76,12 +76,12 @@ export const demos: Demo[] = [
   {
     slug: "segment-stream",
     title: {
-      en: "segment-stream — the engine, open and inspectable",
-      es: "segment-stream — el motor, abierto e inspeccionable",
+      en: "segment-stream: the engine, open and inspectable",
+      es: "segment-stream: el motor, abierto e inspeccionable",
     },
     summary: {
-      en: "The orchestration pattern, published so it can be read and run. A document goes in; narrated, illustrated segments come back as they are finished, over a single SSE stream. Four phases — outline, script, assets, render — with the image and voice for each segment generated in parallel under a bounded pool, and every artefact keyed by a hash of what was asked for. The clip is a real capture: a cold run first, then the same run again, where every artefact comes back reused and each segment re-renders in a millisecond. Every model here is a deterministic stand-in that does real work and takes real time, so the whole flow runs offline with no API keys. For the production engine behind a live endpoint, see Text to video.",
-      es: "El patrón de orquestación, publicado para poder leerlo y ejecutarlo. Entra un documento; salen segmentos narrados e ilustrados a medida que se terminan, por un único flujo SSE. Cuatro fases —esquema, guion, activos y render— con la imagen y la voz de cada segmento generadas en paralelo bajo un pool acotado, y cada artefacto indexado por un hash de lo que se pidió. El clip es una captura real: primero una ejecución en frío y después la misma otra vez, donde cada artefacto vuelve reutilizado y cada segmento se rehace en un milisegundo. Todos los modelos son dobles deterministas que hacen trabajo real y tardan tiempo real, así que el flujo entero corre sin conexión y sin claves de API. Para el motor de producción tras un endpoint en vivo, mira Texto a vídeo.",
+      en: "The orchestration pattern, published so it can be read and run. A document goes in; narrated, illustrated segments come back as they are finished, over a single SSE stream. Four phases, outline, script, assets, render, with the image and voice for each segment generated in parallel under a bounded pool, and every artefact keyed by a hash of what was asked for. The clip is a real capture: a cold run first, then the same run again, where every artefact comes back reused and each segment re-renders in a millisecond. Every model here is a deterministic stand-in that does real work and takes real time, so the whole flow runs offline with no API keys. For the production engine behind a live endpoint, see Text to video.",
+      es: "El patrón de orquestación, publicado para poder leerlo y ejecutarlo. Entra un documento; salen segmentos narrados e ilustrados a medida que se terminan, por un único flujo SSE. Cuatro fases -esquema, guion, activos y render- con la imagen y la voz de cada segmento generadas en paralelo bajo un pool acotado, y cada artefacto indexado por un hash de lo que se pidió. El clip es una captura real: primero una ejecución en frío y después la misma otra vez, donde cada artefacto vuelve reutilizado y cada segmento se rehace en un milisegundo. Todos los modelos son dobles deterministas que hacen trabajo real y tardan tiempo real, así que el flujo entero corre sin conexión y sin claves de API. Para el motor de producción tras un endpoint en vivo, mira Texto a vídeo.",
     },
     image: "/demos/segment-stream.jpg",
     video: { mp4: "/demos/segment-stream.mp4", webm: "/demos/segment-stream.webm" },
@@ -108,8 +108,8 @@ export const demos: Demo[] = [
   {
     slug: "swarm",
     title: {
-      en: "swarm — hundreds of thousands simulated, dozens on the wire",
-      es: "swarm — cientos de miles simuladas, decenas en la red",
+      en: "swarm: hundreds of thousands simulated, dozens on the wire",
+      es: "swarm: cientos de miles simuladas, decenas en la red",
     },
     summary: {
       en: "A Go server simulating tens of thousands of entities at a fixed 30 Hz tick. Every client receives only the couple of hundred it can actually see: a spatial grid decides who is relevant, positions are quantised to 16 bits, and only changed fields go on the wire. Fly the camera through a live slice of the world and watch the numbers move. The clip above is a laptop run at the full million; the hosted demo runs 40,000 on a single shared core, and its HUD always reports what it is really doing.",
@@ -169,7 +169,7 @@ export const demos: Demo[] = [
       es: "Backend de servicios gRPC",
     },
     summary: {
-      en: "A Java gRPC backend for an application of my own: typed Protobuf schemas shared between server and clients, deployed to the cloud. The same approach behind the platform APIs in component 3 — contracts in the schema, not in documentation.",
+      en: "A Java gRPC backend for an application of my own: typed Protobuf schemas shared between server and clients, deployed to the cloud. The same approach behind the platform APIs in component 3, contracts in the schema, not in documentation.",
       es: "Un backend gRPC en Java para una aplicación propia: esquemas Protobuf tipados compartidos entre servidor y clientes, desplegado en la nube. El mismo enfoque que hay detrás de las APIs de plataforma del componente 3: los contratos viven en el esquema, no en la documentación.",
     },
     image: "",
@@ -188,7 +188,7 @@ export const demos: Demo[] = [
       es: "Asistente de mesa en red",
     },
     summary: {
-      en: "A local-network multiplayer application with session replay — state synchronised between players around one table, and the whole session reproducible afterwards.",
+      en: "A local-network multiplayer application with session replay: state synchronised between players around one table, and the whole session reproducible afterwards.",
       es: "Una aplicación multijugador en red local con repetición de sesión: estado sincronizado entre los jugadores de una misma mesa, y la sesión entera reproducible después.",
     },
     image: "",

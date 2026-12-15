@@ -19,12 +19,12 @@ type Dict = Record<Lang, string>;
 export const t = {
   // ── Meta ────────────────────────────────────────────────────────────────
   siteTitle: {
-    en: "Concurrent Minds — real-time & AI systems engineering, Barcelona",
-    es: "Concurrent Minds — ingeniería de sistemas en tiempo real e IA, Barcelona",
+    en: "Concurrent Minds: real-time & AI systems engineering, Barcelona",
+    es: "Concurrent Minds: ingeniería de sistemas en tiempo real e IA, Barcelona",
   } satisfies Dict,
   siteDescription: {
-    en: "Concurrent Systems AI — high-concurrency real-time systems and AI content-generation pipelines, designed and operated by Daniel Casadevall in Barcelona.",
-    es: "Concurrent Systems AI — sistemas en tiempo real de alta concurrencia y pipelines de generación de contenido por IA, diseñados y operados por Daniel Casadevall en Barcelona.",
+    en: "Concurrent Systems AI: high-concurrency real-time systems and AI content-generation pipelines, designed and operated by Daniel Casadevall in Barcelona.",
+    es: "Concurrent Systems AI: sistemas en tiempo real de alta concurrencia y pipelines de generación de contenido por IA, diseñados y operados por Daniel Casadevall en Barcelona.",
   } satisfies Dict,
 
   // ── Nav ─────────────────────────────────────────────────────────────────
@@ -41,8 +41,8 @@ export const t = {
     es: "Sistemas en tiempo real y pipelines de generación por IA.",
   } satisfies Dict,
   heroBody: {
-    en: "I design, build and operate the two kinds of system that break first under load: server-authoritative multiplayer backends — replication, tick synchronisation, low-latency streaming — and the orchestrated AI pipelines that turn a topic into finished, fact-checked multimodal content. Fifteen years of it, most recently on the multiplayer backend behind Pokémon GO.",
-    es: "Diseño, construyo y opero los dos tipos de sistema que se rompen primero bajo carga: backends multijugador servidor-autoritativos —replicación, sincronización de tick, streaming de baja latencia— y los pipelines de IA orquestados que convierten un tema en contenido multimodal acabado y verificado. Quince años haciéndolo, los últimos en el backend multijugador de Pokémon GO.",
+    en: "I design, build and operate the two kinds of system that break first under load: server-authoritative multiplayer backends, replication, tick synchronisation, low-latency streaming, and the orchestrated AI pipelines that turn a topic into finished, fact-checked multimodal content. Fifteen years of it, most recently on the multiplayer backend behind Pokémon GO.",
+    es: "Diseño, construyo y opero los dos tipos de sistema que se rompen primero bajo carga: backends multijugador servidor-autoritativos -replicación, sincronización de tick, streaming de baja latencia- y los pipelines de IA orquestados que convierten un tema en contenido multimodal acabado y verificado. Quince años haciéndolo, los últimos en el backend multijugador de Pokémon GO.",
   } satisfies Dict,
   heroCtaComponents: { en: "See the components", es: "Ver los componentes" } satisfies Dict,
   heroCtaDemo: { en: "See the demos", es: "Ver las demos" } satisfies Dict,

@@ -69,7 +69,7 @@ const STEPS = [
     "**Un movimiento de cámara por imagen.** La imagen se escala una vez y una ventana de recorte la recorre. Animar la escala cuesta 45× más CPU, que es la diferencia entre poder renderizar esto por petición o no.",
   ),
   L(
-    "**Join.** Every segment came out of the same encoder with the same settings, so joining them is a copy rather than a re-encode — it costs less than rendering one segment did.",
+    "**Join.** Every segment came out of the same encoder with the same settings, so joining them is a copy rather than a re-encode, it costs less than rendering one segment did.",
     "**Unión.** Cada segmento sale del mismo codificador con los mismos ajustes, así que unirlos es una copia y no una recodificación: cuesta menos que renderizar un solo segmento.",
   ),
 ];

@@ -42,7 +42,7 @@ export const parallaxScenes: ParallaxSceneContent[] = [
       es: "Un observatorio a la hora azul",
     },
     caption: {
-      en: "The dome stands between the figure and a valley of cloud, so it moves at a rate of its own — the middle distance is where parallax is most obvious.",
+      en: "The dome stands between the figure and a valley of cloud, so it moves at a rate of its own, the middle distance is where parallax is most obvious.",
       es: "La cúpula se interpone entre la figura y un valle de nubes, así que se mueve a su propio ritmo: la distancia media es donde el paralaje se nota más.",
     },
     travel: [0.509, 1],
