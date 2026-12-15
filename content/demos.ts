@@ -63,6 +63,10 @@ export const demos: Demo[] = [
       en: "The segment-stream demo part-way through a run: a row of worker slots above four segment cards, each with its image, narration and green badges for text, image, audio and render, with the event log below reading REUSED on every artefact",
       es: "La demo de segment-stream a mitad de ejecución: una fila de ranuras de trabajo sobre cuatro tarjetas de segmento, cada una con su imagen, su narración y etiquetas verdes de texto, imagen, audio y render, y debajo el registro de eventos marcando REUSED en cada artefacto",
     },
+    // The live demo at /demos/segments runs the production engine; this card
+    // is the reference implementation that shows how it works. Linking them
+    // means a reader can watch the mechanism and then go and use it.
+    play: "/en/demos/segments",
     source: "https://github.com/dcasadevall/segment-stream",
     stack: ["TypeScript", "SSE", "Node"],
     // Measured with `node dist/src/cli/main.js --text examples/astrolabe.txt

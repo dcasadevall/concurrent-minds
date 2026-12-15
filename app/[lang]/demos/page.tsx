@@ -181,15 +181,28 @@ export default async function DemosPage({
 
                 <div className="mt-6 flex flex-wrap items-center gap-3">
                   {demo.play ? (
-                    <a
-                      href={demo.play}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-[14px] font-medium text-accent-fg transition-colors hover:bg-accent-hover"
-                    >
-                      {t.playDemo[lang]}
-                      <Arrow className="h-4 w-4" />
-                    </a>
+                    // A demo on this site is an ordinary link: opening it in a
+                    // new tab is a convention for leaving, and `rel=noreferrer`
+                    // on an internal link just discards our own analytics.
+                    demo.play.startsWith("/") ? (
+                      <Link
+                        href={`/${lang}${demo.play.replace(/^\/(en|es)/, "")}`}
+                        className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-[14px] font-medium text-accent-fg transition-colors hover:bg-accent-hover"
+                      >
+                        {t.playDemo[lang]}
+                        <Arrow className="h-4 w-4" />
+                      </Link>
+                    ) : (
+                      <a
+                        href={demo.play}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-[14px] font-medium text-accent-fg transition-colors hover:bg-accent-hover"
+                      >
+                        {t.playDemo[lang]}
+                        <Arrow className="h-4 w-4" />
+                      </a>
+                    )
                   ) : (
                     <span className="inline-flex items-center gap-2 rounded-lg border border-line-strong px-4 py-2.5 font-mono text-[12.5px] text-fg-muted">
                       {t.runLocally[lang]}
