@@ -20,6 +20,92 @@ export type Demo = {
 
 export const demos: Demo[] = [
   {
+    slug: "text-to-video",
+    title: {
+      en: "Text to video — type a subject, get a video",
+      es: "De texto a vídeo — escribe un tema, ten un vídeo",
+    },
+    summary: {
+      en: "The production engine, running. A subject goes in; a language model writes a script, an image and a voice are generated for each segment at the same time, a camera moves across every still, and the segments are joined into a narrated vertical video — in about twenty seconds. Free, ten a day per visitor. The engine itself is not published; the open reference implementation of the pattern it runs is segment-stream, below.",
+      es: "El motor de producción, funcionando. Entra un tema; un modelo de lenguaje redacta un guion, se generan a la vez una imagen y una voz por segmento, una cámara recorre cada imagen fija y los segmentos se unen en un vídeo vertical narrado, en unos veinte segundos. Gratis, diez al día por visitante. El motor no está publicado; la implementación de referencia abierta del patrón que ejecuta es segment-stream, más abajo.",
+    },
+    // No poster: the gallery on the page is the demo, and a still of a still
+    // would add nothing a visitor cannot already see by following the link.
+    image: "/demos/text-to-video.jpg",
+    imageAlt: {
+      en: "A grid of generated vertical videos, each with its own title and segment count",
+      es: "Una cuadrícula de vídeos verticales generados, cada uno con su título y su número de segmentos",
+    },
+    play: "/en/demos/segments",
+    source: "https://concurrent-minds.dev/en/demos/segments",
+    stack: ["TypeScript", "Vercel", "ffmpeg"],
+    // Measured against the deployed endpoint, not a laptop.
+    facts: [
+      { en: "~20 s warm, end to end", es: "~20 s en caliente, de principio a fin" },
+      { en: "4 segments, 1080×1920", es: "4 segmentos, 1080×1920" },
+      { en: "Script, image and voice generated", es: "Guion, imagen y voz generados" },
+      { en: "10 a day per visitor", es: "10 al día por visitante" },
+    ],
+  },
+  {
+    slug: "depth-parallax",
+    title: {
+      en: "Depth parallax — move the camera yourself",
+      es: "Paralaje por profundidad — mueve tú la cámara",
+    },
+    summary: {
+      en: "One photograph, taken apart. A model estimates how far away every pixel is, the depth histogram is clustered into planes, the subject is cut out precisely, and the background is repainted without it — so that when the foreground moves, what it uncovers is a plausible scene rather than a smear. The layers are cut once; your browser moves them, so the camera is yours and costs nothing. The side-by-side shows the depth map and the original alongside the result.",
+      es: "Una fotografía, desmontada. Un modelo estima a qué distancia está cada píxel, se agrupa el histograma de profundidad en planos, se recorta el sujeto con precisión y se repinta el fondo sin él, de modo que cuando el primer plano se mueve, lo que descubre es una escena plausible y no un borrón. Las capas se recortan una vez; tu navegador las mueve, así que la cámara es tuya y no cuesta nada. La vista en paralelo muestra el mapa de profundidad y el original junto al resultado.",
+    },
+    image: "/demos/depth-parallax.jpg",
+    imageAlt: {
+      en: "Three panels side by side: a greyscale depth map of a headland, the original photograph, and the same scene with its layers shifted by the pointer",
+      es: "Tres paneles en paralelo: un mapa de profundidad en escala de grises de un promontorio, la fotografía original y la misma escena con sus capas desplazadas por el puntero",
+    },
+    play: "/en/demos/parallax",
+    source: "https://concurrent-minds.dev/en/demos/parallax",
+    stack: ["TypeScript", "ffmpeg", "Depth + SAM"],
+    facts: [
+      { en: "3 depth planes, found per image", es: "3 planos, hallados por imagen" },
+      { en: "Layers cut once, offline", es: "Capas recortadas una vez, sin conexión" },
+      { en: "Composited in the browser", es: "Compuesto en el navegador" },
+      { en: "Proprietary, not published", es: "Tecnología propia, no publicada" },
+    ],
+  },
+
+  {
+    slug: "segment-stream",
+    title: {
+      en: "segment-stream — the engine, open and inspectable",
+      es: "segment-stream — el motor, abierto e inspeccionable",
+    },
+    summary: {
+      en: "The orchestration pattern, published so it can be read and run. A document goes in; narrated, illustrated segments come back as they are finished, over a single SSE stream. Four phases — outline, script, assets, render — with the image and voice for each segment generated in parallel under a bounded pool, and every artefact keyed by a hash of what was asked for. The clip is a real capture: a cold run first, then the same run again, where every artefact comes back reused and each segment re-renders in a millisecond. Every model here is a deterministic stand-in that does real work and takes real time, so the whole flow runs offline with no API keys. For the production engine behind a live endpoint, see Text to video.",
+      es: "El patrón de orquestación, publicado para poder leerlo y ejecutarlo. Entra un documento; salen segmentos narrados e ilustrados a medida que se terminan, por un único flujo SSE. Cuatro fases —esquema, guion, activos y render— con la imagen y la voz de cada segmento generadas en paralelo bajo un pool acotado, y cada artefacto indexado por un hash de lo que se pidió. El clip es una captura real: primero una ejecución en frío y después la misma otra vez, donde cada artefacto vuelve reutilizado y cada segmento se rehace en un milisegundo. Todos los modelos son dobles deterministas que hacen trabajo real y tardan tiempo real, así que el flujo entero corre sin conexión y sin claves de API. Para el motor de producción tras un endpoint en vivo, mira Texto a vídeo.",
+    },
+    image: "/demos/segment-stream.jpg",
+    video: { mp4: "/demos/segment-stream.mp4", webm: "/demos/segment-stream.webm" },
+    imageAlt: {
+      en: "The segment-stream demo part-way through a run: a row of worker slots above four segment cards, each with its image, narration and green badges for text, image, audio and render, with the event log below reading REUSED on every artefact",
+      es: "La demo de segment-stream a mitad de ejecución: una fila de ranuras de trabajo sobre cuatro tarjetas de segmento, cada una con su imagen, su narración y etiquetas verdes de texto, imagen, audio y render, y debajo el registro de eventos marcando REUSED en cada artefacto",
+    },
+    // Deliberately no `play`: the card's facts are all about this repository —
+    // offline, no keys, artefacts reused by hash — and the live demo at
+    // /demos/segments is a different thing that does none of them. Sending a
+    // reader there from here promises one system and delivers another. The
+    // link lives in the summary instead, where it can say which is which.
+    source: "https://github.com/dcasadevall/segment-stream",
+    stack: ["TypeScript", "SSE", "Node"],
+    // Measured with `node dist/src/cli/main.js --text examples/astrolabe.txt
+    // --segments 4 --concurrency 3`, run twice against the same store.
+    facts: [
+      { en: "4 segments in 2.4 s, cold", es: "4 segmentos en 2,4 s, en frío" },
+      { en: "12 artefacts reused on a re-run", es: "12 artefactos reutilizados al repetir" },
+      { en: "Asset phase 1,542 ms → 11 ms", es: "Fase de activos: 1.542 ms → 11 ms" },
+      { en: "Runs offline, no API keys", es: "Funciona sin conexión ni claves" },
+    ],
+  },
+  {
     slug: "swarm",
     title: {
       en: "swarm — hundreds of thousands simulated, dozens on the wire",
@@ -45,37 +131,6 @@ export const demos: Demo[] = [
       { en: "~217 sent to each client", es: "~217 enviadas a cada cliente" },
       { en: "~66 KB/s per client", es: "~66 KB/s por cliente" },
       { en: "6 % of the 33 ms tick budget", es: "6 % del presupuesto de 33 ms" },
-    ],
-  },
-  {
-    slug: "segment-stream",
-    title: {
-      en: "segment-stream — a pipeline that streams its own progress",
-      es: "segment-stream — un pipeline que transmite su propio progreso",
-    },
-    summary: {
-      en: "A document goes in; narrated, illustrated segments come back as they are finished, over a single SSE stream. Four phases — outline, script, assets, render — with the image and voice for each segment generated in parallel under a bounded pool, and every artefact keyed by a hash of what was asked for. The clip is a real capture: a cold run first, then the same run again, where every artefact comes back reused and each segment re-renders in a millisecond. Change the quality instead and all of them are regenerated, because quality is part of the hash. Every model here is a deterministic stand-in that does real work and takes real time, so the whole flow runs offline with no API keys.",
-      es: "Entra un documento; salen segmentos narrados e ilustrados a medida que se terminan, por un único flujo SSE. Cuatro fases —esquema, guion, activos y render— con la imagen y la voz de cada segmento generadas en paralelo bajo un pool acotado, y cada artefacto indexado por un hash de lo que se pidió. El clip es una captura real: primero una ejecución en frío y después la misma otra vez, donde cada artefacto vuelve reutilizado y cada segmento se rehace en un milisegundo. Cambia la calidad y, en cambio, se regeneran todos, porque la calidad forma parte del hash. Todos los modelos son dobles deterministas que hacen trabajo real y tardan tiempo real, así que el flujo entero corre sin conexión y sin claves de API.",
-    },
-    image: "/demos/segment-stream.jpg",
-    video: { mp4: "/demos/segment-stream.mp4", webm: "/demos/segment-stream.webm" },
-    imageAlt: {
-      en: "The segment-stream demo part-way through a run: a row of worker slots above four segment cards, each with its image, narration and green badges for text, image, audio and render, with the event log below reading REUSED on every artefact",
-      es: "La demo de segment-stream a mitad de ejecución: una fila de ranuras de trabajo sobre cuatro tarjetas de segmento, cada una con su imagen, su narración y etiquetas verdes de texto, imagen, audio y render, y debajo el registro de eventos marcando REUSED en cada artefacto",
-    },
-    // The live demo at /demos/segments runs the production engine; this card
-    // is the reference implementation that shows how it works. Linking them
-    // means a reader can watch the mechanism and then go and use it.
-    play: "/en/demos/segments",
-    source: "https://github.com/dcasadevall/segment-stream",
-    stack: ["TypeScript", "SSE", "Node"],
-    // Measured with `node dist/src/cli/main.js --text examples/astrolabe.txt
-    // --segments 4 --concurrency 3`, run twice against the same store.
-    facts: [
-      { en: "4 segments in 2.4 s, cold", es: "4 segmentos en 2,4 s, en frío" },
-      { en: "12 artefacts reused on a re-run", es: "12 artefactos reutilizados al repetir" },
-      { en: "Asset phase 1,542 ms → 11 ms", es: "Fase de activos: 1.542 ms → 11 ms" },
-      { en: "Runs offline, no API keys", es: "Funciona sin conexión ni claves" },
     ],
   },
   {
