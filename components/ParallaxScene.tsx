@@ -1,5 +1,8 @@
 "use client";
 
+/* eslint-disable @next/next/no-img-element -- these are parallax layers:
+   next/image would re-encode them and strip the alpha the compositing needs,
+   and they are already cut at display size. */
 import { useCallback, useRef, useState } from "react";
 
 /**
@@ -70,12 +73,10 @@ export function ParallaxScene({ scene, labels, amplitude = 26 }: Props) {
     <figure className="mt-8">
       <div className="grid gap-3 sm:grid-cols-3">
         <Panel label={labels.depth}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={scene.depth} alt="" className="h-full w-full object-cover" loading="lazy" />
         </Panel>
 
         <Panel label={labels.original}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={scene.original} alt="" className="h-full w-full object-cover" loading="lazy" />
         </Panel>
 
@@ -95,7 +96,6 @@ export function ParallaxScene({ scene, labels, amplitude = 26 }: Props) {
             {/* Every layer is scaled past the frame, so travelling never
                 exposes an edge. */}
             <img
-              /* eslint-disable-next-line @next/next/no-img-element */
               src={scene.plate}
               alt=""
               className="absolute inset-0 h-full w-full scale-110 object-cover transition-transform duration-300 ease-out will-change-transform"
@@ -103,7 +103,6 @@ export function ParallaxScene({ scene, labels, amplitude = 26 }: Props) {
               loading="lazy"
             />
             {scene.layers.map((layer, i) => (
-              // eslint-disable-next-line @next/next/no-img-element
               <img
                 key={layer}
                 src={layer}
