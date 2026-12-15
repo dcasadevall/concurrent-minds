@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Footer, Header } from "@/components/Chrome";
 import { Diagram } from "@/components/Diagram";
+import { PipelineFlow } from "@/components/PipelineFlow";
 import { components, getComponent } from "@/content/components";
 import { site } from "@/content/site";
 import { isLang, langs, t, type Lang } from "@/lib/i18n";
@@ -129,6 +130,11 @@ export default async function ComponentPage({
               </li>
             ))}
           </ul>
+
+          {/* The parallelism is the part a static diagram cannot show: four
+              boxes in a row read as four sequential steps. Component 4 gets an
+              animated one, directly under the design that describes it. */}
+          {c.slug === "generation-pipeline" ? <PipelineFlow lang={lang} /> : null}
         </section>
 
         {/* Evidence */}

@@ -54,13 +54,14 @@ export const demos: Demo[] = [
       es: "segment-stream — un pipeline que transmite su propio progreso",
     },
     summary: {
-      en: "A document goes in; narrated, illustrated segments come back as they are finished, over a single SSE stream. Four phases — outline, script, assets, render — with the image and voice for each segment generated in parallel under a bounded pool, and every artefact keyed by a hash of what was asked for. Run it twice and nothing is regenerated; change the quality and everything is, because quality is part of the hash. Every model in the demo is a deterministic fake that does real work and takes real time, so the whole flow runs offline with no API keys.",
-      es: "Entra un documento; salen segmentos narrados e ilustrados a medida que se terminan, por un único flujo SSE. Cuatro fases —esquema, guion, activos y render— con la imagen y la voz de cada segmento generadas en paralelo bajo un pool acotado, y cada artefacto indexado por un hash de lo que se pidió. Ejecútalo dos veces y no se regenera nada; cambia la calidad y se regenera todo, porque la calidad forma parte del hash. Todos los modelos de la demo son dobles deterministas que hacen trabajo real y tardan tiempo real, así que el flujo entero corre sin conexión y sin claves de API.",
+      en: "A document goes in; narrated, illustrated segments come back as they are finished, over a single SSE stream. Four phases — outline, script, assets, render — with the image and voice for each segment generated in parallel under a bounded pool, and every artefact keyed by a hash of what was asked for. The clip is a real capture: a cold run first, then the same run again, where every artefact comes back reused and each segment re-renders in a millisecond. Change the quality instead and all of them are regenerated, because quality is part of the hash. Every model here is a deterministic stand-in that does real work and takes real time, so the whole flow runs offline with no API keys.",
+      es: "Entra un documento; salen segmentos narrados e ilustrados a medida que se terminan, por un único flujo SSE. Cuatro fases —esquema, guion, activos y render— con la imagen y la voz de cada segmento generadas en paralelo bajo un pool acotado, y cada artefacto indexado por un hash de lo que se pidió. El clip es una captura real: primero una ejecución en frío y después la misma otra vez, donde cada artefacto vuelve reutilizado y cada segmento se rehace en un milisegundo. Cambia la calidad y, en cambio, se regeneran todos, porque la calidad forma parte del hash. Todos los modelos son dobles deterministas que hacen trabajo real y tardan tiempo real, así que el flujo entero corre sin conexión y sin claves de API.",
     },
     image: "/demos/segment-stream.jpg",
+    video: { mp4: "/demos/segment-stream.mp4", webm: "/demos/segment-stream.webm" },
     imageAlt: {
-      en: "The segment-stream demo mid-run: a row of worker slots above four segment cards, each with its generated image, narration, and green badges for text, image, audio and render",
-      es: "La demo de segment-stream en marcha: una fila de ranuras de trabajo sobre cuatro tarjetas de segmento, cada una con su imagen generada, su narración y etiquetas verdes de texto, imagen, audio y render",
+      en: "The segment-stream demo part-way through a run: a row of worker slots above four segment cards, each with its image, narration and green badges for text, image, audio and render, with the event log below reading REUSED on every artefact",
+      es: "La demo de segment-stream a mitad de ejecución: una fila de ranuras de trabajo sobre cuatro tarjetas de segmento, cada una con su imagen, su narración y etiquetas verdes de texto, imagen, audio y render, y debajo el registro de eventos marcando REUSED en cada artefacto",
     },
     source: "https://github.com/dcasadevall/segment-stream",
     stack: ["TypeScript", "SSE", "Node"],
@@ -69,7 +70,7 @@ export const demos: Demo[] = [
     facts: [
       { en: "4 segments in 2.4 s, cold", es: "4 segmentos en 2,4 s, en frío" },
       { en: "12 artefacts reused on a re-run", es: "12 artefactos reutilizados al repetir" },
-      { en: "Asset phase 1,563 ms → 18 ms", es: "Fase de activos: 1.563 ms → 18 ms" },
+      { en: "Asset phase 1,542 ms → 11 ms", es: "Fase de activos: 1.542 ms → 11 ms" },
       { en: "Runs offline, no API keys", es: "Funciona sin conexión ni claves" },
     ],
   },
