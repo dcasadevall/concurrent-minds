@@ -26,8 +26,8 @@ export const demos: Demo[] = [
       es: "De texto a vídeo: escribe un tema y ten un vídeo en segundos, por céntimos",
     },
     summary: {
-      en: "The production engine, running. A subject goes in; a language model writes a script, an image and a voice are generated for each segment at the same time, a camera moves across every still, and the segments are joined into a narrated vertical video, in about twenty seconds. Free, ten a day per visitor. The engine itself is not published; the open reference implementation of the pattern it runs is segment-stream, below.",
-      es: "El motor de producción, funcionando. Entra un tema; un modelo de lenguaje redacta un guion, se generan a la vez una imagen y una voz por segmento, una cámara recorre cada imagen fija y los segmentos se unen en un vídeo vertical narrado, en unos veinte segundos. Gratis, diez al día por visitante. El motor no está publicado; la implementación de referencia abierta del patrón que ejecuta es segment-stream, más abajo.",
+      en: "The production engine, running. A subject goes in; a language model writes a script, an image and a voice are generated for each segment at the same time, a camera moves across every still, and the segments are joined into a narrated vertical video, in about twenty seconds. Free, ten a day per visitor. The engine itself is not published; the orchestration pattern it runs is, as segment-stream, a clean-room reference implementation that runs the whole flow offline with no API keys.",
+      es: "El motor de producción, funcionando. Entra un tema; un modelo de lenguaje redacta un guion, se generan a la vez una imagen y una voz por segmento, una cámara recorre cada imagen fija y los segmentos se unen en un vídeo vertical narrado, en unos veinte segundos. Gratis, diez al día por visitante. El motor no está publicado; el patrón de orquestación que ejecuta sí lo está, como segment-stream, una implementación de referencia escrita desde cero que corre el flujo entero sin conexión y sin claves de API.",
     },
     // No poster: the gallery on the page is the demo, and a still of a still
     // would add nothing a visitor cannot already see by following the link.
@@ -37,7 +37,10 @@ export const demos: Demo[] = [
       es: "Una cuadrícula de vídeos verticales generados, cada uno con su título y su número de segmentos",
     },
     play: "/en/demos/segments",
-    source: "https://concurrent-minds.dev/en/demos/segments",
+    // The reference implementation of the pattern, not the engine: the engine
+    // is private. Cited here because this card is where a reader meets the
+    // pattern, and the repository is the only part of it they can read.
+    source: "https://github.com/dcasadevall/segment-stream",
     stack: ["TypeScript", "Vercel", "ffmpeg"],
     // Measured against the deployed endpoint, not a laptop.
     facts: [
@@ -73,38 +76,6 @@ export const demos: Demo[] = [
     ],
   },
 
-  {
-    slug: "segment-stream",
-    title: {
-      en: "segment-stream: the engine, open and inspectable",
-      es: "segment-stream: el motor, abierto e inspeccionable",
-    },
-    summary: {
-      en: "The orchestration pattern, published so it can be read and run. A document goes in; narrated, illustrated segments come back as they are finished, over a single SSE stream. Four phases, outline, script, assets, render, with the image and voice for each segment generated in parallel under a bounded pool, and every artefact keyed by a hash of what was asked for. The clip is a real capture: a cold run first, then the same run again, where every artefact comes back reused and each segment re-renders in a millisecond. Every model here is a deterministic stand-in that does real work and takes real time, so the whole flow runs offline with no API keys. For the production engine behind a live endpoint, see Text to video.",
-      es: "El patrón de orquestación, publicado para poder leerlo y ejecutarlo. Entra un documento; salen segmentos narrados e ilustrados a medida que se terminan, por un único flujo SSE. Cuatro fases -esquema, guion, activos y render- con la imagen y la voz de cada segmento generadas en paralelo bajo un pool acotado, y cada artefacto indexado por un hash de lo que se pidió. El clip es una captura real: primero una ejecución en frío y después la misma otra vez, donde cada artefacto vuelve reutilizado y cada segmento se rehace en un milisegundo. Todos los modelos son dobles deterministas que hacen trabajo real y tardan tiempo real, así que el flujo entero corre sin conexión y sin claves de API. Para el motor de producción tras un endpoint en vivo, mira Texto a vídeo.",
-    },
-    image: "/demos/segment-stream.jpg",
-    video: { mp4: "/demos/segment-stream.mp4", webm: "/demos/segment-stream.webm" },
-    imageAlt: {
-      en: "The segment-stream demo part-way through a run: a row of worker slots above four segment cards, each with its image, narration and green badges for text, image, audio and render, with the event log below reading REUSED on every artefact",
-      es: "La demo de segment-stream a mitad de ejecución: una fila de ranuras de trabajo sobre cuatro tarjetas de segmento, cada una con su imagen, su narración y etiquetas verdes de texto, imagen, audio y render, y debajo el registro de eventos marcando REUSED en cada artefacto",
-    },
-    // Deliberately no `play`: the card's facts are all about this repository —
-    // offline, no keys, artefacts reused by hash — and the live demo at
-    // /demos/segments is a different thing that does none of them. Sending a
-    // reader there from here promises one system and delivers another. The
-    // link lives in the summary instead, where it can say which is which.
-    source: "https://github.com/dcasadevall/segment-stream",
-    stack: ["TypeScript", "SSE", "Node"],
-    // Measured with `node dist/src/cli/main.js --text examples/astrolabe.txt
-    // --segments 4 --concurrency 3`, run twice against the same store.
-    facts: [
-      { en: "4 segments in 2.4 s, cold", es: "4 segmentos en 2,4 s, en frío" },
-      { en: "12 artefacts reused on a re-run", es: "12 artefactos reutilizados al repetir" },
-      { en: "Asset phase 1,542 ms → 11 ms", es: "Fase de activos: 1.542 ms → 11 ms" },
-      { en: "Runs offline, no API keys", es: "Funciona sin conexión ni claves" },
-    ],
-  },
   {
     slug: "swarm",
     title: {
