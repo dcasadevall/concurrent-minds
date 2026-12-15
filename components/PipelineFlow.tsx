@@ -18,7 +18,19 @@ import type { Lang } from "@/lib/i18n";
  * carries the measured numbers; this is here to show the *shape* of the run.
  */
 
-type Props = { lang: Lang };
+type Props = {
+  lang: Lang;
+  /**
+   * Which system this is drawing.
+   *
+   * "platform" is the production design — a factual gate in the content phase
+   * and an SSE stream to the client. "demo" is the public endpoint, which has
+   * neither: it returns one response when the video is done. Labelling the
+   * demo with the platform's parts would be describing something the reader
+   * cannot see, which is worse than drawing nothing.
+   */
+  variant?: "platform" | "demo";
+};
 
 const L = (en: string, es: string) => ({ en, es });
 
@@ -31,9 +43,13 @@ const subCls = "fill-[var(--fg-muted)] text-[8px] [font-family:var(--font-sans)]
 const monoCls = "fill-[var(--fg-muted)] text-[7.5px] [font-family:var(--font-mono)]";
 
 /** Phase blocks, with the fraction of the cycle each is active. */
-const PHASES = [
+const phases = (variant: "platform" | "demo") => [
   { x: 14, w: 96, from: 0.02, to: 0.2, title: L("1. Structure", "1. Estructura"), sub: L("outline", "esquema") },
-  { x: 124, w: 96, from: 0.2, to: 0.4, title: L("2. Content", "2. Contenido"), sub: L("script · gate", "guion · puerta") },
+  {
+    x: 124, w: 96, from: 0.2, to: 0.4,
+    title: L("2. Content", "2. Contenido"),
+    sub: variant === "demo" ? L("script", "guion") : L("script · gate", "guion · puerta"),
+  },
   { x: 234, w: 150, from: 0.4, to: 0.86, title: L("3. Assets", "3. Activos"), sub: L("image ∥ voice", "imagen ∥ voz") },
   { x: 398, w: 96, from: 0.62, to: 0.94, title: L("4. Render", "4. Render"), sub: L("per segment", "por segmento") },
 ];
@@ -46,10 +62,13 @@ const PHASES = [
  * the pool exists to prevent. Segment 3 therefore waits for a free slot, which
  * is the honest picture and also the more interesting one.
  */
-const LANES = [
+const lanes = (variant: "platform" | "demo") => [
   { y: 92, label: "1", start: 0.40, reused: false },
   { y: 112, label: "2", start: 0.46, reused: false },
-  { y: 132, label: "3", start: 0.64, reused: true },
+  // The platform reuses artefacts by content hash; the public demo generates
+  // every segment every time. Drawing a cache hit the demo does not perform
+  // would be claiming a feature the reader cannot observe.
+  { y: 132, label: "3", start: 0.64, reused: variant === "platform" },
 ];
 
 /** A keyframed fade between two states, offset to its slot in the cycle. */
@@ -59,7 +78,9 @@ function pulse(from: number, to: number) {
   return { begin: `${begin}s`, dur: `${dur}s` };
 }
 
-export function PipelineFlow({ lang }: Props) {
+export function PipelineFlow({ lang, variant = "platform" }: Props) {
+  const PHASES = phases(variant);
+  const LANES = lanes(variant);
   return (
     <figure className="mt-8">
       <div className="overflow-x-auto rounded-xl border border-line bg-bg-elevated p-5 sm:p-6">
@@ -205,9 +226,7 @@ export function PipelineFlow({ lang }: Props) {
                   />
                 </rect>
                 <text x={446} y={lane.y + 11} textAnchor="middle" className={monoCls}>
-                  {lane.reused
-                    ? L("reused · hash hit", "reutilizado · hash")[lang]
-                    : L("clip", "clip")[lang]}
+                  {lane.reused ? L("reused · hash hit", "reutilizado · hash")[lang] : L("clip", "clip")[lang]}
                 </text>
 
                 {/* every finished segment leaves on the one stream */}
@@ -225,13 +244,17 @@ export function PipelineFlow({ lang }: Props) {
           {/* --- the stream ------------------------------------------------- */}
           <rect x={516} y={14} width={110} height={70} rx={7} className={boxCls} strokeWidth="1" />
           <text x={571} y={34} textAnchor="middle" className={textCls} fontWeight="700">
-            {L("One SSE stream", "Un flujo SSE")[lang]}
+            {variant === "demo"
+              ? L("One video", "Un vídeo")[lang]
+              : L("One SSE stream", "Un flujo SSE")[lang]}
           </text>
           <text x={571} y={48} textAnchor="middle" className={subCls}>
-            {L("partial results", "resultados parciales")[lang]}
+            {variant === "demo"
+              ? L("segments joined", "segmentos unidos")[lang]
+              : L("partial results", "resultados parciales")[lang]}
           </text>
           <text x={571} y={66} textAnchor="middle" className={monoCls}>
-            {L("segment.rendered", "segment.rendered")[lang]}
+            {variant === "demo" ? "mp4" : "segment.rendered"}
           </text>
 
           {/* A pulse travelling up the stream each time a segment lands. */}
@@ -259,10 +282,15 @@ export function PipelineFlow({ lang }: Props) {
         </svg>
       </div>
       <figcaption className="mt-2 text-[12.5px] text-fg-muted">
-        {L(
-          "Two segments generate at once because the pool holds two slots; the third waits for one to free. Segment 3's artefacts are already in the store, so it is served by hash instead of being generated again.",
-          "Dos segmentos se generan a la vez porque el pool tiene dos ranuras; el tercero espera a que se libere una. Los artefactos del segmento 3 ya están en el almacén, así que se sirve por hash en vez de generarse otra vez.",
-        )[lang]}
+        {(variant === "demo"
+          ? L(
+              "Two segments generate at once because the pool holds two slots; the third waits for one to free. Within a segment the image and the voice run together — neither depends on the other, and the image is the slow one.",
+              "Dos segmentos se generan a la vez porque el pool tiene dos ranuras; el tercero espera a que se libere una. Dentro de cada segmento la imagen y la voz van juntas: ninguna depende de la otra y la imagen es la lenta.",
+            )
+          : L(
+              "Two segments generate at once because the pool holds two slots; the third waits for one to free. Segment 3's artefacts are already in the store, so it is served by hash instead of being generated again.",
+              "Dos segmentos se generan a la vez porque el pool tiene dos ranuras; el tercero espera a que se libere una. Los artefactos del segmento 3 ya están en el almacén, así que se sirve por hash en vez de generarse otra vez.",
+            ))[lang]}
       </figcaption>
     </figure>
   );

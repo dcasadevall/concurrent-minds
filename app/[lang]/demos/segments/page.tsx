@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { cacheLife } from "next/cache";
 import { Footer, Header } from "@/components/Chrome";
 import { SegmentGallery } from "@/components/SegmentGallery";
+import { PipelineFlow } from "@/components/PipelineFlow";
 import type { Clip } from "@/components/SegmentPlayer";
 import { site } from "@/content/site";
 import { isLang, langs, type Lang } from "@/lib/i18n";
@@ -17,12 +18,8 @@ const L = (en: string, es: string) => ({ en, es });
 const copy = {
   title: L("Text to video, live", "De texto a vídeo, en directo"),
   intro: L(
-    "Type a subject. The pipeline writes a script, draws an image and speaks the words for each segment in parallel, moves a camera across every still, and joins the result into a narrated video.",
-    "Escribe un tema. El pipeline redacta un guion, dibuja una imagen y locuta las palabras de cada segmento en paralelo, mueve una cámara sobre cada imagen fija y une el resultado en un vídeo narrado.",
-  ),
-  note: L(
-    "The engine is not published. What is public is this — a thing that runs.",
-    "El motor no está publicado. Lo que es público es esto: algo que funciona.",
+    "Type a subject. Get a video in seconds.",
+    "Escribe un tema. Ten un vídeo en segundos.",
   ),
   heading: L("Make one", "Crea uno"),
   blurb: L(
@@ -154,9 +151,6 @@ export default async function SegmentsDemo({
         <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-fg-muted">
           {copy.intro[lang]}
         </p>
-        <p className="mt-3 max-w-2xl text-[14px] leading-relaxed text-fg-faint">
-          {copy.note[lang]}
-        </p>
 
         <SegmentGallery
           endpoint={endpoint}
@@ -184,6 +178,7 @@ export default async function SegmentsDemo({
           <h2 className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">
             {copy.how[lang]}
           </h2>
+          <PipelineFlow lang={lang} variant="demo" />
           <ol className="mt-4 space-y-3">
             {STEPS.map((step, i) => (
               <li key={i} className="flex gap-3">
