@@ -128,18 +128,15 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-3">
-              <Link
-                href={`/${lang}#components`}
-                className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-[14px] font-medium text-accent-fg transition-colors hover:bg-accent-hover"
-              >
-                {t.heroCtaComponents[lang]}
-                <ArrowRight className="h-4 w-4" />
-              </Link>
+              {/* The demos are the thing worth looking at: they run. The
+                  components list is on the same page, a scroll away, and
+                  competing with it here only split the attention. */}
               <Link
                 href={`/${lang}/demos`}
-                className="inline-flex items-center gap-2 rounded-lg border border-line-strong px-4 py-2.5 text-[14px] font-medium transition-colors hover:border-accent hover:text-accent"
+                className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-[14px] font-medium text-accent-fg transition-colors hover:bg-accent-hover"
               >
                 {t.heroCtaDemo[lang]}
+                <ArrowRight className="h-4 w-4" />
               </Link>
               <span className="ml-1 text-[13.5px] text-fg-faint">{t.availability[lang]}</span>
             </div>
