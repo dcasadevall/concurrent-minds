@@ -3,7 +3,9 @@ import type { Lang } from "@/lib/i18n";
 export const site = {
   name: "Concurrent Minds",
   legalName: "Concurrent Systems AI",
-  person: "Daniel Casadevall",
+  // Temporary (2026-12-17): "Dani Pino" while the studios review the site for their letters of
+  // interest; switch back to "Daniel Casadevall" when Dani says so (also README, i18n, OG card).
+  person: "Dani Pino",
   location: { en: "Barcelona", es: "Barcelona" } as Record<Lang, string>,
   email: "hello@concurrent-minds.dev",
   url: "https://concurrent-minds.dev",
