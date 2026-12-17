@@ -213,7 +213,7 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
             intro={t.trackIntro[lang]}
           />
 
-          <ul className="mt-12 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
+          <ul className="mt-12 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
             {employers.map((e) => (
               <li key={e.name} className="bg-bg p-5">
                 <p className="text-[15px] font-semibold tracking-tight text-fg">{e.name}</p>

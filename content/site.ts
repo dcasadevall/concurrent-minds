@@ -27,15 +27,15 @@ export type Employer = {
  * Past employers are named; the current employer and clients are not. No dates:
  * a public end date invites the question of what came next. Storm8 refers to the
  * 2014–2017 engine work only. Market Motive is the 2010 education platform.
+ *
+ * IO Interactive is hidden until Dani says otherwise (2026-12-17): a client
+ * reviewing the site does not know about it. To restore, add back first:
+ *   { name: "IO Interactive", work: {
+ *     en: "Backend team lead for an MMORPG in development: online services architecture.",
+ *     es: "Lead del equipo de backend de un MMORPG en desarrollo: arquitectura de servicios online." } }
+ * and set the grid in app/[lang]/page.tsx back to lg:grid-cols-5.
  */
 export const employers: Employer[] = [
-  {
-    name: "IO Interactive",
-    work: {
-      en: "Backend team lead for an MMORPG in development: online services architecture.",
-      es: "Lead del equipo de backend de un MMORPG en desarrollo: arquitectura de servicios online.",
-    },
-  },
   {
     name: "Niantic",
     work: {
