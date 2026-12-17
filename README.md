@@ -1,7 +1,7 @@
 # concurrent-minds.dev
 
 The website of **Concurrent Systems AI** (brand: *Concurrent Minds*) — the real-time
-and applied-AI engineering practice of Daniel Casadevall, Barcelona.
+and applied-AI engineering practice of Dani Pino, Barcelona.
 
 A technical front door: what the practice builds, the seven components it is built
 from, and clickable public proof for each.
@@ -37,4 +37,4 @@ npm run build
 
 ## Licence
 
-Copyright © Daniel Casadevall. All rights reserved.
+Copyright © Dani Pino. All rights reserved.

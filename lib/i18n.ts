@@ -23,8 +23,8 @@ export const t = {
     es: "Concurrent Minds: ingeniería de sistemas en tiempo real e IA, Barcelona",
   } satisfies Dict,
   siteDescription: {
-    en: "Concurrent Systems AI: high-concurrency real-time systems and AI content-generation pipelines, designed and operated by Daniel Casadevall in Barcelona.",
-    es: "Concurrent Systems AI: sistemas en tiempo real de alta concurrencia y pipelines de generación de contenido por IA, diseñados y operados por Daniel Casadevall en Barcelona.",
+    en: "Concurrent Systems AI: high-concurrency real-time systems and AI content-generation pipelines, designed and operated by Dani Pino in Barcelona.",
+    es: "Concurrent Systems AI: sistemas en tiempo real de alta concurrencia y pipelines de generación de contenido por IA, diseñados y operados por Dani Pino en Barcelona.",
   } satisfies Dict,
 
   // ── Nav ─────────────────────────────────────────────────────────────────
