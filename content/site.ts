@@ -16,13 +16,59 @@ export type Credential = {
   body: Record<Lang, string>;
 };
 
+export type Employer = {
+  name: string;
+  work: Record<Lang, string>;
+};
+
 /**
- * Anonymised credentials (decision 2026-12-14).
+ * Past employers (decision 2026-12-14, revised 2026-12-17).
  *
- * No employer names on the public site: no current or recent employer, no client
- * names. The named CV exists only in the private ENISA annex (Anexo A2).
- * Pokemon GO is the one exception Daniel kept — 2018–2025 work, already public
- * on dcasadevall.com, and the credential that actually signals the expertise.
+ * Past employers are named; the current employer and clients are not. No dates:
+ * a public end date invites the question of what came next. Storm8 refers to the
+ * 2014–2017 engine work only. Market Motive is the 2010 education platform.
+ */
+export const employers: Employer[] = [
+  {
+    name: "IO Interactive",
+    work: {
+      en: "Backend team lead for an MMORPG in development: online services architecture.",
+      es: "Lead del equipo de backend de un MMORPG en desarrollo: arquitectura de servicios online.",
+    },
+  },
+  {
+    name: "Niantic",
+    work: {
+      en: "Multiplayer backend for Pokémon GO, Monster Hunter Now and Pikmin Bloom, at 99.9 % availability.",
+      es: "Backend multijugador de Pokémon GO, Monster Hunter Now y Pikmin Bloom, con un 99,9 % de disponibilidad.",
+    },
+  },
+  {
+    name: "Apple",
+    work: {
+      en: "Multithreaded performance in Mail and Calendar; the iCloud CalDAV sync layer.",
+      es: "Rendimiento multihilo en Mail y Calendar; la capa de sincronización iCloud CalDAV.",
+    },
+  },
+  {
+    name: "Storm8",
+    work: {
+      en: "Architect of the game engine behind the whole catalogue, at a peak of 1M concurrent users.",
+      es: "Arquitecto del motor de juego de todo el catálogo, con un pico de 1M de usuarios concurrentes.",
+    },
+  },
+  {
+    name: "Market Motive",
+    work: {
+      en: "Our own encrypted video streaming for an education platform, built in 2010.",
+      es: "Streaming de vídeo cifrado propio para una plataforma educativa, construido en 2010.",
+    },
+  },
+];
+
+/**
+ * Credentials. Employers are named in `employers` above (past only); these
+ * stats stay short and point at the work, not the company.
  */
 export const credentials: Credential[] = [
   {
@@ -42,8 +88,8 @@ export const credentials: Credential[] = [
   {
     stat: { en: "−30 % / −60 %", es: "−30 % / −60 %" },
     body: {
-      en: "network load and deserialisation time, from a JSON-to-Protobuf migration across a mobile studio's entire catalogue, where I also architected the C# game engine used by every title.",
-      es: "de carga de red y de tiempo de deserialización, en una migración de JSON a Protobuf en todo el catálogo de un estudio móvil, donde además diseñé el motor de juego en C# usado por todos los títulos.",
+      en: "network load and deserialisation time, from a JSON-to-Protobuf migration across Storm8's entire catalogue, where I also architected the C# game engine used by every title.",
+      es: "de carga de red y de tiempo de deserialización, en una migración de JSON a Protobuf en todo el catálogo de Storm8, donde además diseñé el motor de juego en C# usado por todos los títulos.",
     },
   },
   {

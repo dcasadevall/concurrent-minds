@@ -73,8 +73,8 @@ export const t = {
   // ── Track record ────────────────────────────────────────────────────────
   trackTitle: { en: "What I bring", es: "Lo que aporto" } satisfies Dict,
   trackIntro: {
-    en: "Systems that had to hold up with millions of people on them at once. Named references are available on request.",
-    es: "Sistemas que tuvieron que aguantar con millones de personas encima a la vez. Referencias con nombre, disponibles a petición.",
+    en: "Systems that had to hold up with millions of people on them at once. Client references are available on request.",
+    es: "Sistemas que tuvieron que aguantar con millones de personas encima a la vez. Referencias de clientes, disponibles a petición.",
   } satisfies Dict,
 
   // ── Demos ───────────────────────────────────────────────────────────────

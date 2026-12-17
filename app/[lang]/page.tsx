@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Footer, Header } from "@/components/Chrome";
 import { components } from "@/content/components";
-import { credentials, site } from "@/content/site";
+import { credentials, employers, site } from "@/content/site";
 import { isLang, langs, t, type Lang } from "@/lib/i18n";
 
 export function generateStaticParams() {
@@ -213,7 +213,16 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
             intro={t.trackIntro[lang]}
           />
 
-          <dl className="mt-12 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2">
+          <ul className="mt-12 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
+            {employers.map((e) => (
+              <li key={e.name} className="bg-bg p-5">
+                <p className="text-[15px] font-semibold tracking-tight text-fg">{e.name}</p>
+                <p className="mt-2 text-[13.5px] leading-relaxed text-fg-muted">{e.work[lang]}</p>
+              </li>
+            ))}
+          </ul>
+
+          <dl className="mt-6 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2">
             {credentials.map((c) => (
               <div key={c.stat.en} className="bg-bg p-6">
                 <dt className="font-mono text-[22px] font-semibold tracking-tight text-accent">
