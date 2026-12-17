@@ -39,8 +39,8 @@ export const employers: Employer[] = [
   {
     name: "Niantic",
     work: {
-      en: "Multiplayer backend for Pokémon GO, Monster Hunter Now and Pikmin Bloom, at 99.9 % availability.",
-      es: "Backend multijugador de Pokémon GO, Monster Hunter Now y Pikmin Bloom, con un 99,9 % de disponibilidad.",
+      en: "Launched the AR multiplayer backend (1M concurrent users, 99.9 % availability); ran Pokémon GO infrastructure at 25M concurrent users on Kubernetes.",
+      es: "Lanzó el backend multijugador AR (1M de usuarios concurrentes, 99,9 % de disponibilidad); mantuvo la infraestructura de Pokémon GO a 25M de usuarios concurrentes sobre Kubernetes.",
     },
   },
   {
