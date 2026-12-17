@@ -73,7 +73,7 @@ export default function OpengraphImage() {
 
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <div style={{ color: "#9ba2b0", fontSize: 26 }}>
-            Dani Pino · Barcelona
+            Daniel Casadevall · Barcelona
           </div>
           <div style={{ color: "#7e9cf5", fontSize: 26 }}>concurrent-minds.dev</div>
         </div>
